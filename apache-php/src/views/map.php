@@ -13,14 +13,17 @@
     <style>#body {
     min-height: 100vh
     display: grid;
-    grid-template-rows: 60% auto;
+    grid-template-rows: 10% 60% auto;
 }
+    #header {
+    grid-row: 1;
+    }
     #map {
     height: 600px;
-    grid-row: 1;
+    grid-row: 2;
 }
     #inv {
-    grid-row: 2;
+    grid-row: 3;
     background-color: brown; 
     padding: 2px;
 }
@@ -50,6 +53,8 @@
 }</style>
 </head>
 <body>
+    <div id="header"><h4><strong>Que la chasse au tresor debute </strong></h4></div>
+
     <div id="map"></div>
 
     <div id="inv">
