@@ -10,12 +10,57 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""></script>
-    <style>#map {
+    <style>#body {
+    min-height: 100vh
+    display: grid;
+    grid-template-rows: 60% auto;
+}
+    #map {
     height: 600px;
+    grid-row: 1;
+}
+    #inv {
+    grid-row: 2;
+    background-color: brown; 
+    padding: 2px;
+}
+    #cases {
+    display: grid;
+    grid-template-columns: 25% 25% 25% 25%;
+}
+    #un {
+    grid-column: 1;
+    border: solid 2px black;
+    height: 100px;
+}
+    #deux {
+    grid-column: 2;
+    border: solid 2px black;
+    height: 100px;
+}
+    #trois {
+    grid-column: 3;
+    border: solid 2px black;
+    height: 100px;
+}
+    #quatre {
+    grid-column: 4;
+    border: solid 2px black;
+    height: 100px;
 }</style>
 </head>
 <body>
     <div id="map"></div>
+
+    <div id="inv">
+        <p><strong>Inventaire</strong></p>
+        <div id="cases">
+            <div id="un"><p>Objet 1 :</p></div>
+            <div id="deux"><p>Objet 2 :</p></div>
+            <div id="trois"><p>Objet 3 :</p></div>
+            <div id="quatre"><p>Objet 4 :</p></div>
+        </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/vue"></script>
     <script src="assets/map.js"></script>
