@@ -6,7 +6,7 @@
   </head>
   <body>
     <?php
-        echo "<p>Bonjour ".$id.", ton mot de passe est : ".$pass."</p>";
+        echo "<p>Bonjour ".$id."!"</p>";
     ?>
 </body>
 </html>

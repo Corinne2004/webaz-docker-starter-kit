@@ -35,8 +35,9 @@ Flight::route('GET /login', function () {
     }
     elseif(isset($_SESSION['user'])){
         $u = $_SESSION['user'];
-        $p = $_SESSION['pass'];
-        Flight::render('login', ['user' => $u, 'mdp' => $p]);
+        //$p = $_SESSION['pass'];
+        //Flight::render('login', ['user' => $u, 'mdp' => $p]);
+        Flight::render('login', ['user' => $u]);
     }else{
         Flight::render('login');
     }
@@ -45,8 +46,9 @@ Flight::route('GET /login', function () {
 Flight::route('POST /login', function () {
     $_SESSION = $_POST;
     $u = $_SESSION['user'];
-    $p = $_SESSION['pass'];
-    Flight::render('login', ['user' => $u, 'mdp' => $p]);
+    //$p = $_SESSION['pass'];
+    Flight::render('login', ['user' => $u]);
+    //Flight::render('login', ['user' => $u, 'mdp' => $p]);
 });
 
 Flight::route('/logout', function() {
