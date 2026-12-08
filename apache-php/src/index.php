@@ -28,6 +28,33 @@ Flight::route('/test-db', function () {
     Flight::json($results);
 });
 
+Flight::route('GET /login', function () {
+    if(isset($_GET['log'])){
+        $_SESSION = [];
+        Flight::render('login');
+    }
+    elseif(isset($_SESSION['user'])){
+        $u = $_SESSION['user'];
+        $p = $_SESSION['pass'];
+        Flight::render('login', ['user' => $u, 'mdp' => $p]);
+    }else{
+        Flight::render('login');
+    }
+});
+
+Flight::route('POST /login', function () {
+    $_SESSION = $_POST;
+    $u = $_SESSION['user'];
+    $p = $_SESSION['pass'];
+    Flight::render('login', ['user' => $u, 'mdp' => $p]);
+});
+
+Flight::route('/logout', function() {
+    $_SESSION = [];
+    Flight::render('login');
+});
+
+
 Flight::start();
 
 ?>
