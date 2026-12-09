@@ -34,7 +34,7 @@ let inventaire = []; //on créé une variable inventaire pour l'utiliser en cond
 
 map.addEventListener('click', function(){
   map.removeLayer(marker_farine)
-  inventaire.append('https://www.francine.com/wp-content/uploads/2022/04/2024_03_07-3D_Francine_Farine-Engagee_LabelRouge_1kg-1-e1724941755796.png')
+  inventaire.append(farine)
   
 }
 

@@ -66,7 +66,9 @@
 
     <!--<div id="cadre_carte">
         <div id="map"></div>
-    </div>-->
+    </div>
+    L.rectangle	Cadre géographique dessiné sur la carte (délimitation de zone)
+    -->
     <div id="map"></div>
     
     <div id="inv">
