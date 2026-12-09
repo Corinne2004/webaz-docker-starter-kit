@@ -25,8 +25,26 @@ function afficher_farine() {
   }
 }
 
-
-
-
 map.on('zoomend', afficher_farine);
 OpenStreetMap_France.addTo(map);
+
+
+
+let inventaire = []; //on créé une variable inventaire pour l'utiliser en condition de fin (inventaire rempli)
+
+map.addEventListener('click', function(){
+  map.removeLayer(marker_farine)
+  inventaire.append('https://www.francine.com/wp-content/uploads/2022/04/2024_03_07-3D_Francine_Farine-Engagee_LabelRouge_1kg-1-e1724941755796.png')
+  
+}
+
+
+/*
+IDEES :
+- map.addEventListener('click', ...) attache la réaction au clic
+- supprimer objet de la carte : le cacher (CSS display: none ou opacity: 0)  ou le supp objet.remove()
+- éviter les clics multiples : pointerEvents: 'none' ou removeEventListener après le premier clic
+- méthode d’objet/classe : this.maMethode.bind(this)
+*/
+
+

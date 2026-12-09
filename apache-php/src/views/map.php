@@ -72,7 +72,7 @@
     <div id="inv">
         <p><strong>Inventaire</strong></p>
         <div id="cases">
-            <div id="un"><p>Objet 1 :</p></div>
+            <div id="un" ><p>Objet 1 :<img v-bind:src="inventaire[0]"></p></div>
             <div id="deux"><p>Objet 2 :</p></div>
             <div id="trois"><p>Objet 3 :</p></div>
             <div id="quatre"><p>Objet 4 :</p></div>
