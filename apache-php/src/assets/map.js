@@ -74,3 +74,27 @@ marker_oeufs.addTo(map)
 marker_pommes.addTo(map)
 marker_creme_anglaise.addTo(map)
 OpenStreetMap_France.addTo(map);
+
+map.on('zoomend', afficher_farine);
+OpenStreetMap_France.addTo(map);
+
+
+
+let inventaire = []; //on créé une variable inventaire pour l'utiliser en condition de fin (inventaire rempli)
+
+map.addEventListener('click', function(){
+  map.removeLayer(marker_farine)
+  inventaire.append(farine)
+  
+})
+
+
+/*
+IDEES :
+- map.addEventListener('click', ...) attache la réaction au clic
+- supprimer objet de la carte : le cacher (CSS display: none ou opacity: 0)  ou le supp objet.remove()
+- éviter les clics multiples : pointerEvents: 'none' ou removeEventListener après le premier clic
+- méthode d’objet/classe : this.maMethode.bind(this)
+*/
+
+

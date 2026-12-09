@@ -24,7 +24,12 @@
     min-height:60vh;
     /*height: 600px;*/
     grid-row: 2;
+    margin: 0 auto;
+    border: 5px solid #333; /* bordure cadre */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Optionnel : ombre */
 }
+
+  
     #inv {
     min-height:15vh;
     grid-row: 3;
@@ -59,12 +64,17 @@
 <body>
     <div id="header"><h4><strong>Que la chasse au tresor debute </strong></h4></div>
 
+    <!--<div id="cadre_carte">
+        <div id="map"></div>
+    </div>
+    L.rectangle	Cadre géographique dessiné sur la carte (délimitation de zone)
+    -->
     <div id="map"></div>
-
+    
     <div id="inv">
         <p><strong>Inventaire</strong></p>
         <div id="cases">
-            <div id="un"><p>Objet 1 :</p></div>
+            <div id="un" ><p>Objet 1 :<img v-bind:src="inventaire[0]"></p></div>
             <div id="deux"><p>Objet 2 :</p></div>
             <div id="trois"><p>Objet 3 :</p></div>
             <div id="quatre"><p>Objet 4 :</p></div>
