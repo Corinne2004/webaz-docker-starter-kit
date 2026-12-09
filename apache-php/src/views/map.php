@@ -17,12 +17,16 @@
 }
     #header {
     grid-row: 1;
+    min-height:5vh;
+
     }
     #map {
-    height: 600px;
+    min-height:60vh;
+    /*height: 600px;*/
     grid-row: 2;
 }
     #inv {
+    min-height:15vh;
     grid-row: 3;
     background-color: brown; 
     padding: 2px;
