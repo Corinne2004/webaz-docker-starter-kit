@@ -1,4 +1,6 @@
-	
+<script src="https://cdn.jsdelivr.net/npm/vue"></script>	
+
+
 var map = L.map('map').setView([48.86, 2.35], 13);
 
 var OpenStreetMap_France = L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
