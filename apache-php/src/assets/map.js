@@ -8,7 +8,37 @@ var OpenStreetMap_France = L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/
 	attribution: '&copy; OpenStreetMap France | &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 });
 
+/*
+let secondes = 0;
+let minutes = 0;
+let heures = 0;
+let interval;
 
+const tempsAffiche = document.getElementById('temps');
+const demarrerBtn = document.getElementById('Jouer');
+const terminerBtn = document.getElementById('terminer')
+//const resetBtn = document.getElementById('reset');   à voir si on veut pouvoir recommencer
+
+function demarrerChronometre() {
+    interval = setInterval(() => {
+        secondes++;
+        if (secondes === 60) {
+            secondes = 0;
+            minutes++;
+        }
+        if (minutes === 60) {
+            minutes = 0;
+            heures++;
+        }
+        tempsAffiche.innerHTML = `${String(heures).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secondes).padStart(2, '0')}`;
+    }, 1000);
+}
+
+demarrerBtn.addEventListener('click', demarrerChronometre);
+terminerBtn.addEventListener('click', () => {
+    clearInterval(interval);
+});
+*/
 
 
 var farine = new L.Icon({
@@ -130,7 +160,7 @@ OpenStreetMap_France.addTo(map);
 /*
 let inventaire = []; //on créé une variable inventaire pour l'utiliser en condition de fin (inventaire rempli)
 
-map.addEventListener('click', function(){
+marker_farine.addEventListener('click', function(){
   map.removeLayer(this.marker_farine)
   inventaire.append(this.farine)
   
