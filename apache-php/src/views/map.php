@@ -10,12 +10,9 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""></script>
-<<<<<<< HEAD
     <script src="https://cdn.jsdelivr.net/npm/vue"></script>
-=======
     <!--<script src="https://cdn.jsdelivr.net/npm/vue"></script>-->
     
->>>>>>> bb9ed693a2d0ee8f95f241e3a26af702141a328d
     <style>#body {
     min-height: 100vh
     display: grid;

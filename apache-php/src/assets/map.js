@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 	
-=======
->>>>>>> bb9ed693a2d0ee8f95f241e3a26af702141a328d
 
 
 var map = L.map('map').setView([48.86, 2.35], 13);
