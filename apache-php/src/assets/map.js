@@ -83,8 +83,8 @@ OpenStreetMap_France.addTo(map);
 let inventaire = []; //on créé une variable inventaire pour l'utiliser en condition de fin (inventaire rempli)
 
 map.addEventListener('click', function(){
-  map.removeLayer(marker_farine)
-  inventaire.append(farine)
+  map.removeLayer(this.marker_farine)
+  inventaire.append(this.farine)
   
 })
 
