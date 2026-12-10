@@ -11,8 +11,8 @@
     if (isset($user)){
         echo "<p>Bonjour ".$user;
         // echo "<p><a href='/logout'>Deconnexion</a></p>";
-        echo "<p><a href='/login?log=out'>Deconnexion</a></p>";
         echo "<p><a href='/map'>Jouer</a></p>";
+        echo "<p><a href='/login?log=out'>Deconnexion</a></p>";
     }else{
         echo '<form method="post" action="/login">
                 <div>

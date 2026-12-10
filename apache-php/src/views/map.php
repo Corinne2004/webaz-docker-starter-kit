@@ -39,7 +39,7 @@
     #inv {
     min-height:15vh;
     grid-row: 3;
-    background-color: brown; 
+    background-color: rgba(102, 17, 172, 0.56); 
     padding: 2px;
 }
     #cases {
