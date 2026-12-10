@@ -1,0 +1,57 @@
+    #corps {
+    /*min-height: 100vh;
+    min-width:100vw;
+    display: grid;
+    grid-template-rows: 10% 60% auto; */
+    background-color: rgba(102, 17, 172, 0.56); 
+}
+    #tete {
+    grid-row: 1;
+    min-height:5vh;
+    background-color: rgba(102, 17, 172, 0.56);
+
+}
+    #map {
+    min-height:60vh;
+    /*height: 600px;*/
+    grid-row: 2;
+    margin: 0 ;
+    border: 5px solid #333; /* bordure cadre */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Optionnel : ombre */
+}
+
+    #inv {
+    min-height:15vh;
+    grid-row: 3;
+    background-color: rgba(102, 17, 172, 0.56); 
+    padding: 2px;
+}
+    #cases {
+    display: grid;
+    grid-template-columns: 25% 25% 25% 25%;
+}
+    #un {
+    grid-column: 1;
+    border: solid 2px black;
+    height: 100px;
+}
+    #deux {
+    grid-column: 2;
+    border: solid 2px black;
+    height: 100px;
+}
+    #trois {
+    grid-column: 3;
+    border: solid 2px black;
+    height: 100px;
+}
+    #quatre {
+    grid-column: 4;
+    border: solid 2px black;
+    height: 100px;
+}
+
+    h4{
+        margin: 0;
+
+}
