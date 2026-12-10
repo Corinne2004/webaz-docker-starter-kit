@@ -10,7 +10,12 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""></script>
+<<<<<<< HEAD
     <script src="https://cdn.jsdelivr.net/npm/vue"></script>
+=======
+    <!--<script src="https://cdn.jsdelivr.net/npm/vue"></script>-->
+    
+>>>>>>> bb9ed693a2d0ee8f95f241e3a26af702141a328d
     <style>#body {
     min-height: 100vh
     display: grid;
@@ -20,7 +25,7 @@
     grid-row: 1;
     min-height:5vh;
 
-    }
+}
     #map {
     min-height:60vh;
     /*height: 600px;*/
@@ -68,14 +73,17 @@
     <!--<div id="cadre_carte">
         <div id="map"></div>
     </div>
-    L.rectangle	Cadre géographique dessiné sur la carte (délimitation de zone)
+    map.rectangle	Cadre géographique dessiné sur la carte (délimitation de zone)
     -->
     <div id="map"></div>
     
     <div id="inv">
         <p><strong>Inventaire</strong></p>
         <div id="cases">
-            <div id="un" ><p>Objet 1 :</p><img v-bind:src="inventaire[0]"></div>
+            <div id="un" >
+                <p>Objet 1 :</p>
+               <!-- <img v-bind:src="inventaire[0]">-->
+            </div>
             <div id="deux"><p>Objet 2 :</p></div>
             <div id="trois"><p>Objet 3 :</p></div>
             <div id="quatre"><p>Objet 4 :</p></div>
