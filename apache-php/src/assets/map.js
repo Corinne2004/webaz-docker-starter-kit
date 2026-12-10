@@ -1,4 +1,3 @@
-<script src="https://cdn.jsdelivr.net/npm/vue"></script>	
 
 
 var map = L.map('map').setView([48.86, 2.35], 13);
@@ -127,7 +126,7 @@ map.on('zoomend', afficher_farine);
 OpenStreetMap_France.addTo(map);
 
 
-
+/*
 let inventaire = []; //on créé une variable inventaire pour l'utiliser en condition de fin (inventaire rempli)
 
 map.addEventListener('click', function(){
@@ -137,7 +136,7 @@ map.addEventListener('click', function(){
 })
 
 
-/*
+
 IDEES :
 - map.addEventListener('click', ...) attache la réaction au clic
 - supprimer objet de la carte : le cacher (CSS display: none ou opacity: 0)  ou le supp objet.remove()
