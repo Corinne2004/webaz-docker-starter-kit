@@ -1,6 +1,3 @@
-	
-
-
 var map = L.map('map').setView([48.86, 2.35], 13);
 
 var OpenStreetMap_France = L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
@@ -40,134 +37,117 @@ terminerBtn.addEventListener('click', () => {
 });
 */
 
-
+//FARINE
 var farine = new L.Icon({
   iconUrl: 'https://www.francine.com/wp-content/uploads/2022/04/2024_03_07-3D_Francine_Farine-Engagee_LabelRouge_1kg-1-e1724941755796.png',
   iconSize: [70, 95], 
   iconAnchor: [50.45,30.52], 
   popupAnchor: [50.45,30.52] 
 })
-
 var marker_farine = L.marker([50.45,30.52], {icon: farine})
   .bindPopup("Tiens, tiens, mais que voilà ? C'est la farine !")
 
 
-
+//OEUFS
 var oeufs = new L.Icon({
   iconUrl: 'https://goutetqualite.fr/5096-home_default/gros-oeufs-frais-bio-calibre-xl-x6.jpg',
   iconSize: [95, 95], 
   iconAnchor: [50.05,1.42],
   popupAnchor: [50.05,1.42]
 })
-
 var marker_oeufs = L.marker([50.05,1.42], {icon: oeufs})
   .bindPopup("Tiens, tiens, mais que voilà ? Ce sont les oeufs !")
 
-
-
-
+//CLE
 var cle = new L.Icon({
 	iconUrl: 'https://cdn.pixabay.com/photo/2020/03/11/09/40/key-4921576_960_720.png',
-	iconSize: [105, 105],
+	iconSize: [70, 70],
 	iconAnchor: [48.86, 2.32],
 	popupAnchor: [48.86, 2.32]
 })
-
 var marker_cle = L.marker([48.86, 2.32], {icon: cle})
 .bindPopup("Voilà la clé ! Bien joué ! Elle va te permettre d'accéder au bureau des Ensgagé.e.s pour récupérer tes pommes !")
 
-
-
+//POMMES
 var pommes = new L.Icon({
   iconUrl: 'https://akpenouinternational.com/wp-content/uploads/2025/05/Pomme-removebg-preview.png',
-  iconSize: [95, 95], 
+  iconSize: [70, 70], 
   iconAnchor: [48.85,2.6],
   popupAnchor: [48.85,2.6]
 })
-
 var marker_pommes = L.marker([48.85,2.6], {icon: pommes})
   .bindPopup("Tiens, tiens, mais que voilà ? Ce sont les pommes !")
 
-
-
-
+//CREME ANGLAISE
 var creme_anglaise = new L.Icon({
   iconUrl: 'https://lacuisinedegeraldine.fr/wp-content/uploads/2026/02/creme-anglaise-a-la-vanille-32-scaled.jpg',
   iconSize: [70, 95], 
   iconAnchor: [51.51,-0.09],
   popupAnchor: [51.51,-0.09]
 })
-
 var marker_creme_anglaise = L.marker([51.51,-0.09], {icon: creme_anglaise})
   .bindPopup("Tiens, tiens, mais que voilà ? C'est la crème anglaise' !")
 
-
-
-
-
-
-function afficher_farine() {
-  if (map.getZoom() > 6) {
-    marker_farine.addTo(map)
-  } else {
-    map.removeLayer(marker_farine)
-  }
-}
-map.on('zoomend', afficher_farine);
-
-function afficher_cle() {
-	if (map.getZoom() > 11) {
-		marker_cle.addTo(map)
-	} else {
-		map.removeLayer(marker_cle)
-	}
-}
-map.on('zoomend', afficher_cle);
-
-function afficher_oeufs() {
-	if (map.getZoom() > 8) {
-		marker_oeufs.addTo(map)
-	} else {
-		map.removeLayer(marker_oeufs)
-	}
-}
-map.on('zoomend', afficher_oeufs);
-
-function afficher_pommes() {
-	if (map.getZoom() > 10) {
-		marker_pommes.addTo(map)
-	} else {
-		map.removeLayer(marker_pommes)
-	}
-}
-map.on('zoomend', afficher_pommes);
-
-function afficher_creme_anglaise() {
-	if (map.getZoom() > 8) {
-		marker_creme_anglaise.addTo(map)
-	} else {
-		map.removeLayer(marker_creme_anglaise)
-	}
-}
-map.on('zoomend', afficher_creme_anglaise);
-
-OpenStreetMap_France.addTo(map);
-
-map.on('zoomend', afficher_farine);
-OpenStreetMap_France.addTo(map);
-
-
-/*
-let inventaire = []; //on créé une variable inventaire pour l'utiliser en condition de fin (inventaire rempli)
-
-marker_farine.addEventListener('click', function(){
-  removeMarker(map, marker_farine)
-  inventaire.append('https://www.francine.com/wp-content/uploads/2022/04/2024_03_07-3D_Francine_Farine-Engagee_LabelRouge_1kg-1-e1724941755796.png')
+function GererZoom() {
+  const zoom = map.getZoom();
   
-})
-*/
-/*
+  if (zoom > 8 && !invt.inventaire[0]) map.addLayer(marker_farine);
+  else map.removeLayer(marker_farine);
+  
+  if (zoom > 8 && !invt.inventaire[1]) map.addLayer(marker_oeufs);
+  else map.removeLayer(marker_oeufs);
+  
+  if (zoom > 8) map.addLayer(marker_creme_anglaise);
+  else map.removeLayer(marker_creme_anglaise);
+  
+  if (zoom > 15) map.addLayer(marker_pommes);
+  else map.removeLayer(marker_pommes);
+  
+  if (zoom > 15) map.addLayer(marker_cle);
+  else map.removeLayer(marker_cle);
+}
 
+OpenStreetMap_France.addTo(map);
+map.on('zoomend', GererZoom);
+
+/*
+const app = Vue.createApp({
+  data() {
+    return {
+      inventaire: [null, null, null, null]
+    };
+  }
+});*/
+
+const app = Vue.createApp({
+  data() {
+    return {
+      inventaire: [null, null, null, null]
+    };
+  }
+});
+
+const invt = app.mount('#inv'); // mount renvoie l'objet qui contient les données
+
+marker_farine.on('click', function() {
+  map.removeLayer(marker_farine);
+  invt.inventaire.splice(0, 1, 'https://www.francine.com/wp-content/uploads/2022/04/2024_03_07-3D_Francine_Farine-Engagee_LabelRouge_1kg-1-e1724941755796.png');
+});
+
+marker_oeufs.on('click', function() {
+  map.removeLayer(marker_oeufs);
+//  bindPopup('AJOUTER PHOTO NUM SERIE')
+  invt.inventaire.splice(1, 1, 'https://goutetqualite.fr/5096-home_default/gros-oeufs-frais-bio-calibre-xl-x6.jpg');
+});
+
+
+/*
+TENTATIVES :
+cf cours monTableau.splice(index, howMany, element1, ...) ajoute ou enlève un ou plusieurs éléments au sein d’un tableau
+marker_farine.addEventListener('click', function(){
+  marker_farine.remove() //on enlève le marqueur de farine (on utilise donc remove() au lieu de removeLayer())
+  app.inventaire.splice(0, 1, 'https://www.francine.com/wp-content/uploads/2022/04/2024_03_07-3D_Francine_Farine-Engagee_LabelRouge_1kg-1-e1724941755796.png');
+});
 IDEES :
 - map.addEventListener('click', ...) attache la réaction au clic
 - supprimer objet de la carte : le cacher (CSS display: none ou opacity: 0)  ou le supp objet.remove()

@@ -90,10 +90,13 @@
         <p><strong>Inventaire</strong></p>
         <div id="cases">
             <div id="un" >
-                <p>Objet 1 :</p>
-                <img v-bind:src="inventaire[0]">
+                <p>Farine :</p>
+                <img v-if="inventaire[0]" v-bind:src="inventaire[0]" style="height: 60px;">
             </div>
-            <div id="deux"><p>Objet 2 :</p></div>
+            <div id="deux">
+                <p>Objet 2 :</p>
+                <img v-if="inventaire[1]" v-bind:src="inventaire[1]" style="height: 60px;">
+            </div>
             <div id="trois"><p>Objet 3 :</p></div>
             <div id="quatre"><p>Objet 4 :</p></div>
         </div>
