@@ -5,23 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carte</title>
     <div>
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-        crossorigin=""/>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
     </div>
     <div>
-        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-        crossorigin=""></script>
-</div>
-<div>
-    <script src="https://cdn.jsdelivr.net/npm/vue"></script>
-</div>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    </div>
+    <div>
+        <script src="https://cdn.jsdelivr.net/npm/vue"></script>
+    </div>
     
     
 
     <style>#body {
-    min-height: 100vh
+    min-height: 100vh;
     display: grid;
     grid-template-rows: 10% 60% auto;
 }
@@ -95,7 +91,7 @@
         <div id="cases">
             <div id="un" >
                 <p>Objet 1 :</p>
-               <!-- <img v-bind:src="inventaire[0]">-->
+                <img v-bind:src="inventaire[0]">
             </div>
             <div id="deux"><p>Objet 2 :</p></div>
             <div id="trois"><p>Objet 3 :</p></div>

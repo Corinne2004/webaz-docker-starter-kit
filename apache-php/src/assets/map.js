@@ -161,12 +161,12 @@ OpenStreetMap_France.addTo(map);
 let inventaire = []; //on créé une variable inventaire pour l'utiliser en condition de fin (inventaire rempli)
 
 marker_farine.addEventListener('click', function(){
-  map.removeLayer(this.marker_farine)
-  inventaire.append(this.farine)
+  removeMarker(map, marker_farine)
+  inventaire.append('https://www.francine.com/wp-content/uploads/2022/04/2024_03_07-3D_Francine_Farine-Engagee_LabelRouge_1kg-1-e1724941755796.png')
   
 })
-
-
+*/
+/*
 
 IDEES :
 - map.addEventListener('click', ...) attache la réaction au clic
