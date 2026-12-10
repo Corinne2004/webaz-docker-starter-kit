@@ -21,7 +21,6 @@ var marker_farine = L.marker([50.45,30.52], {icon: farine})
 
 
 
-
 var oeufs = new L.Icon({
   iconUrl: 'https://goutetqualite.fr/5096-home_default/gros-oeufs-frais-bio-calibre-xl-x6.jpg',
   iconSize: [95, 95], 
@@ -31,6 +30,19 @@ var oeufs = new L.Icon({
 
 var marker_oeufs = L.marker([50.05,1.42], {icon: oeufs})
   .bindPopup("Tiens, tiens, mais que voilà ? Ce sont les oeufs !")
+
+
+
+
+var cle = new L.Icon({
+	iconUrl: 'https://cdn.pixabay.com/photo/2020/03/11/09/40/key-4921576_960_720.png',
+	iconSize: [105, 105],
+	iconAnchor: [48.86, 2.32],
+	popupAnchor: [48.86, 2.32]
+})
+
+var marker_cle = L.marker([48.86, 2.32], {icon: cle})
+.bindPopup("Voilà la clé ! Bien joué ! Elle va te permettre d'accéder au bureau des Ensgagé.e.s pour récupérer tes pommes !")
 
 
 
@@ -70,9 +82,43 @@ function afficher_farine() {
   }
 }
 map.on('zoomend', afficher_farine);
-marker_oeufs.addTo(map)
-marker_pommes.addTo(map)
-marker_creme_anglaise.addTo(map)
+
+function afficher_cle() {
+	if (map.getZoom() > 11) {
+		marker_cle.addTo(map)
+	} else {
+		map.removeLayer(marker_cle)
+	}
+}
+map.on('zoomend', afficher_cle);
+
+function afficher_oeufs() {
+	if (map.getZoom() > 8) {
+		marker_oeufs.addTo(map)
+	} else {
+		map.removeLayer(marker_oeufs)
+	}
+}
+map.on('zoomend', afficher_oeufs);
+
+function afficher_pommes() {
+	if (map.getZoom() > 10) {
+		marker_pommes.addTo(map)
+	} else {
+		map.removeLayer(marker_pommes)
+	}
+}
+map.on('zoomend', afficher_pommes);
+
+function afficher_creme_anglaise() {
+	if (map.getZoom() > 8) {
+		marker_creme_anglaise.addTo(map)
+	} else {
+		map.removeLayer(marker_creme_anglaise)
+	}
+}
+map.on('zoomend', afficher_creme_anglaise);
+
 OpenStreetMap_France.addTo(map);
 
 map.on('zoomend', afficher_farine);
