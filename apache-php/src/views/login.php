@@ -7,6 +7,7 @@
   <body>
     <h1>Identification :</h1>
     
+    <div id="authentif">
     <?php
     if (isset($user)){
         echo "<p>Bonjour ".$user;
@@ -24,5 +25,6 @@
             </form>';
     }
     ?>
+    </div>
 </body>
 </html>
