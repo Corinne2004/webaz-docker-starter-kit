@@ -1,3 +1,37 @@
+/*
+CE QUE LOULOU A FAIT :
+Le chrono a été mis. Pour le moment c'est lié à un bouton démarrer, arrêter (pause) et reset pour tester si  ça fonctionne mais 
+à termes ils ne devraientplus apparaitre. Le démarrer serait lié au clic sur "jouer", arrêter quand on ramasse la crème
+anglais et reset à un bouton réinitialiser si on veut recommencer à jouer (que la partie soit terminée ou non).
+
+J'ai terminé de ré-arranger le css, ce qui est laissé enntre commentaires dans le map.css doit le rester car ça gêne... 
+Même si je ne sais pas pourquoi, sachant que la map qu'on importe a déjà un css attribué qui nous dérange. J'irai surement
+voir Coindet lundi ou mardi pour lui poser quelques questions pour comprendre.
+
+J'ai aussi créé des conditions de ramassage d'objets mais je ne peux pas les tester pour le moment donc ça reste à checker,
+si ça ne fonctionne pas, mettez les fonctions de ramassages en commentaires. Je ne le fais pas pour le moment pour
+la visibilité pour les pop up que Clara doit faire. 
+En tout cas l'idée c'est qu'on a des variables ramassages_X qui valent 0 quand l'objet n'est pas recup et 1 quand il l'est.
+Sachant qu'il devient égal à 1 lorsqu'on active le click. Ainsi on ne peut ramasser la crème sans les pommes, les pommes
+sans la clé, la clé sans les oeufs et les oeufs sans la farine. 
+
+POUR CLARA ET LES POP UP :
+Dans les fonctions de ramassage, ce serait bien de mettre un pop up qui apparait lorsqu'on clic sur l'objet à ramasser pour
+nous guider vers le ssuivant. Malheureusement à cause de l'évènement de click, les bindpop dans les var ne fonctionnent plus.
+Si tu y arrives dans ce cas on pourra modifier l'accueil pour que l'identification soit un pop up.
+Sachant que les pop up de ramassage devront pouvoir être fermés par l'utilisateur et que j'ai mis des exemples de phrases
+mais modifiez les (ils ne sont pas foufous)
+
+TO DO LIST :   A COMPLETER
+- css du jeu
+- création du tableau des scores (il faudra s'embêter avec le css...)
+- finir le chrono
+- pop up du code pour ramasser la crème (on devra pouvoir l'ouvrir et le fermer pour permettre de revoir les oeufs)
+- css de la page d'accueil
+
+*/
+
+
 var map = L.map('map').setView([48.86, 2.35], 13);
 
 var OpenStreetMap_France = L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
@@ -45,8 +79,8 @@ var farine = new L.Icon({
   popupAnchor: [50.45,30.52] 
 })
 var marker_farine = L.marker([50.45,30.52], {icon: farine})
-  .bindPopup("Tiens, tiens, mais que voilà ? C'est la farine !")
-
+  //.bindPopup("Tiens, tiens, mais que voilà ? C'est la farine !") les popup n'apparaissent pas quand on les récupère
+let ramassage_farine=0
 
 //OEUFS
 var oeufs = new L.Icon({
@@ -56,7 +90,8 @@ var oeufs = new L.Icon({
   popupAnchor: [50.05,1.42]
 })
 var marker_oeufs = L.marker([50.05,1.42], {icon: oeufs})
-  .bindPopup("Tiens, tiens, mais que voilà ? Ce sont les oeufs !")
+  //.bindPopup("Tiens, tiens, mais que voilà ? Ce sont les oeufs !")
+let ramassage_oeufs=0
 
 //CLE
 var cle = new L.Icon({
@@ -67,6 +102,7 @@ var cle = new L.Icon({
 })
 var marker_cle = L.marker([48.86, 2.32], {icon: cle})
 .bindPopup("Voilà la clé ! Bien joué ! Elle va te permettre d'accéder au bureau des Ensgagé.e.s pour récupérer tes pommes !")
+let ramassage_cle=0
 
 //POMMES
 var pommes = new L.Icon({
@@ -77,6 +113,7 @@ var pommes = new L.Icon({
 })
 var marker_pommes = L.marker([48.85,2.6], {icon: pommes})
   .bindPopup("Tiens, tiens, mais que voilà ? Ce sont les pommes !")
+let ramassage_pommes=0
 
 //CREME ANGLAISE
 var creme_anglaise = new L.Icon({
@@ -87,6 +124,7 @@ var creme_anglaise = new L.Icon({
 })
 var marker_creme_anglaise = L.marker([51.51,-0.09], {icon: creme_anglaise})
   .bindPopup("Tiens, tiens, mais que voilà ? C'est la crème anglaise' !")
+let ramassage_creme_anglaise=0
 
 function GererZoom() {
   const zoom = map.getZoom();
@@ -94,13 +132,13 @@ function GererZoom() {
   if (zoom > 8 && !invt.inventaire[0]) map.addLayer(marker_farine);
   else map.removeLayer(marker_farine);
   
-  if (zoom > 8 && !invt.inventaire[1]) map.addLayer(marker_oeufs);
+  if (zoom > 12 && !invt.inventaire[1]) map.addLayer(marker_oeufs);
   else map.removeLayer(marker_oeufs);
   
   if (zoom > 8) map.addLayer(marker_creme_anglaise);
   else map.removeLayer(marker_creme_anglaise);
   
-  if (zoom > 15) map.addLayer(marker_pommes);
+  if (zoom > 8) map.addLayer(marker_pommes);
   else map.removeLayer(marker_pommes);
   
   if (zoom > 15) map.addLayer(marker_cle);
@@ -109,15 +147,6 @@ function GererZoom() {
 
 OpenStreetMap_France.addTo(map);
 map.on('zoomend', GererZoom);
-
-/*
-const app = Vue.createApp({
-  data() {
-    return {
-      inventaire: [null, null, null, null]
-    };
-  }
-});*/
 
 const app = Vue.createApp({
   data() {
@@ -129,30 +158,47 @@ const app = Vue.createApp({
 
 const invt = app.mount('#inv'); // mount renvoie l'objet qui contient les données
 
+//FONCTIONS DE RAMASSAGE
 marker_farine.on('click', function() {
   map.removeLayer(marker_farine);
   invt.inventaire.splice(0, 1, 'https://www.francine.com/wp-content/uploads/2022/04/2024_03_07-3D_Francine_Farine-Engagee_LabelRouge_1kg-1-e1724941755796.png');
+  this.ramassage_farine=1
+  // Popup: Tiens, tiens, mais que voilà ? C'est la farine ! Il nous manque encore des ingredients ! Essayez d'aller
+  // les trouver dans la ville qui leur rend hommage
 });
 
 marker_oeufs.on('click', function() {
-  map.removeLayer(marker_oeufs);
-//  bindPopup('AJOUTER PHOTO NUM SERIE')
-  invt.inventaire.splice(1, 1, 'https://goutetqualite.fr/5096-home_default/gros-oeufs-frais-bio-calibre-xl-x6.jpg');
+  if this.ramassage_farine=1 :
+    map.removeLayer(marker_oeufs);
+    invt.inventaire.splice(1, 1, 'https://goutetqualite.fr/5096-home_default/gros-oeufs-frais-bio-calibre-xl-x6.jpg');
+    this.ramassage_oeufs=1
+    //  Popup('AJOUTER PHOTO NUM SERIE') cf Coco qui voit de quoi je parle mdr 
+    //  ¨Popup : go aller chercher les pommes chez les épiciers de l'école
+
 });
+
+
+
+marker_cle.on('click',function(){
+  if this.ramassage_oeufs=1:
+    map.removeLayer(marker_cle);
+    this.ramassage=1;
+    //  Popup : 'Vous pouvez maintenant aller chercher la clé chez le gardien des sceaux de France'
+  })
+
+
+function recupererPommes(){
+  if ramassage_cle=1:
+    marker_pommes.on('click',function(){
+      map.removeLayer(marker_pommes);
+      invt.inventaire.splice(2,2,'https://akpenouinternational.com/wp-content/uploads/2025/05/Pomme-removebg-preview.png');
+    // Popup : 'Bravo vous avez réussi à débloquer les pommes ! Essayez maintenant de trouver le secret le plus gardé d'Angleterre'
+    })
+
+}
 
 
 /*
-TENTATIVES :
-cf cours monTableau.splice(index, howMany, element1, ...) ajoute ou enlève un ou plusieurs éléments au sein d’un tableau
-marker_farine.addEventListener('click', function(){
-  marker_farine.remove() //on enlève le marqueur de farine (on utilise donc remove() au lieu de removeLayer())
-  app.inventaire.splice(0, 1, 'https://www.francine.com/wp-content/uploads/2022/04/2024_03_07-3D_Francine_Farine-Engagee_LabelRouge_1kg-1-e1724941755796.png');
-});
 IDEES :
-- map.addEventListener('click', ...) attache la réaction au clic
-- supprimer objet de la carte : le cacher (CSS display: none ou opacity: 0)  ou le supp objet.remove()
 - éviter les clics multiples : pointerEvents: 'none' ou removeEventListener après le premier clic
-- méthode d’objet/classe : this.maMethode.bind(this)
 */
-
-

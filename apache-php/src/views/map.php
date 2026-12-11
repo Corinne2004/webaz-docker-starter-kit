@@ -19,15 +19,11 @@
     <div id="corps">
         <div id="tete">
             <div><h4><strong>Que la chasse au tresor debute </strong></h4></div>
-                <!--<div><span id="temps">00:00:00</span>
+                <!-- <div><span id="temps">00:00:00</span>
                     <button id="demarrer">Démarrer</button>
                     <button id="terminer">Terminer</button> 
-
-                </div>
--->
-
+                </div> -->
         </div>
-
     <!--<div id="cadre_carte">
         <div id="map"></div>
     </div>
