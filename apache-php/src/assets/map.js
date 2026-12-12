@@ -168,33 +168,34 @@ marker_farine.on('click', function() {
 });
 
 marker_oeufs.on('click', function() {
-  if this.ramassage_farine=1 :
+  if (this.ramassage_farine===1) {
     map.removeLayer(marker_oeufs);
     invt.inventaire.splice(1, 1, 'https://goutetqualite.fr/5096-home_default/gros-oeufs-frais-bio-calibre-xl-x6.jpg');
     this.ramassage_oeufs=1
     //  Popup('AJOUTER PHOTO NUM SERIE') cf Coco qui voit de quoi je parle mdr 
     //  ¨Popup : go aller chercher les pommes chez les épiciers de l'école
-
+  }
 });
 
 
 
 marker_cle.on('click',function(){
-  if this.ramassage_oeufs=1:
+  if (this.ramassage_oeufs===1) {
     map.removeLayer(marker_cle);
     this.ramassage=1;
     //  Popup : 'Vous pouvez maintenant aller chercher la clé chez le gardien des sceaux de France'
-  })
+}
+  });
 
 
 function recupererPommes(){
-  if ramassage_cle=1:
+  if (ramassage_cle=1) {
     marker_pommes.on('click',function(){
       map.removeLayer(marker_pommes);
       invt.inventaire.splice(2,2,'https://akpenouinternational.com/wp-content/uploads/2025/05/Pomme-removebg-preview.png');
     // Popup : 'Bravo vous avez réussi à débloquer les pommes ! Essayez maintenant de trouver le secret le plus gardé d'Angleterre'
     })
-
+  }
 }
 
 
