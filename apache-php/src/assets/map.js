@@ -34,6 +34,27 @@ TO DO LIST :   A COMPLETER
 
 var map = L.map('map').setView([48.86, 2.35], 13);
 
+fetch('/api/objets')
+    .then(reponse => {
+        if (!reponse.ok) {
+            throw new Error(`Erreur HTTP ${reponse.status}`);
+        }
+        return reponse.json();
+    })
+    .then(objets => {
+        console.log(objets);
+
+        objets.forEach(objet => {
+            if (!objet.geometry) return;
+
+            const [lon, lat] = objet.geometry.coordinates;
+            const icone = L.icon({ iconUrl: objet.image, iconSize: [40, 40] });
+
+            L.marker([lat, lon], { icon: icone }).addTo(map);
+        });
+    })
+    .catch(erreur => console.error('Chargement impossible :', erreur));
+
 var OpenStreetMap_France = L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
 	maxZoom: 20,
 	attribution: '&copy; OpenStreetMap France | &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
