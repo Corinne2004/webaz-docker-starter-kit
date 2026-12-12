@@ -179,11 +179,78 @@ const app = Vue.createApp({
 
 const invt = app.mount('#inv'); // mount renvoie l'objet qui contient les données
 
+//POP-UPS POUR LES OBJETS
+
+var PopupOeufs = null;
+
+function OpenPopupOeufs() {
+    if (PopupOeufs == null || PopupOeufs.closed) {
+        PopupOeufs = window.open("", "Oeufs", "width=400,height=400");
+
+        if (!PopupOeufs) {
+            alert("La popup a été bloquée. Autorise les popups pour ce site.");
+            return;
+        }
+
+        PopupOeufs.document.body.innerHTML =
+            '<h1>Bravo !</h1>' +
+            '<p>Tu as trouvé ton premier ingrédient : les oeufs !</p>' +
+            '<p>Tiens donc ! Leur numéro de série est le 1926. Intéressant !</p>' +
+            "<p>Va chercher ton prochain ingrédient au grenier de l'Europe !</p>" +
+            '<button id="suite">Suivant</button>';
+
+        PopupOeufs.document.getElementById('suite')
+            .addEventListener('click', ClosePopupOeufs);
+    }
+    PopupOeufs.focus();
+}
+
+function ClosePopupOeufs() {
+    if (PopupOeufs && !PopupOeufs.closed) {
+        PopupOeufs.close();
+    }
+    PopupOeufs = null;
+}
+
+
+
+
+var PopupFarine = null;
+
+function OpenPopupFarine() {
+    if (PopupFarine == null || PopupFarine.closed) {
+        PopupFarine = window.open("", "Oeufs", "width=400,height=400");
+
+        if (!PopupFarine) {
+            alert("La popup a été bloquée. Autorise les popups pour ce site.");
+            return;
+        }
+
+        PopupFarine.document.body.innerHTML =
+            '<h1>Bravo !</h1>' +
+            '<p>Tu as trouvé ton deuxième ingrédient : la farine !</p>' +
+            "<p>Maintenant, va chercher de délicieuses pommes aux Ensgagé.e.s !</p>" +
+            '<button id="suite">Suivant</button>';
+
+        PopupFarine.document.getElementById('suite')
+            .addEventListener('click', ClosePopupFarine);
+    }
+    PopupFarine.focus();
+}
+
+function ClosePopupFarine() {
+    if (PopupFarine && !PopupFarine.closed) {
+        PopupFarine.close();
+    }
+    PopupFarine = null;
+}
+
 //FONCTIONS DE RAMASSAGE
 marker_farine.on('click', function() {
   map.removeLayer(marker_farine);
   invt.inventaire.splice(0, 1, 'https://www.francine.com/wp-content/uploads/2022/04/2024_03_07-3D_Francine_Farine-Engagee_LabelRouge_1kg-1-e1724941755796.png');
   this.ramassage_farine=1
+  OpenPopupFarine();
   // Popup: Tiens, tiens, mais que voilà ? C'est la farine ! Il nous manque encore des ingredients ! Essayez d'aller
   // les trouver dans la ville qui leur rend hommage
 });
@@ -193,6 +260,7 @@ marker_oeufs.on('click', function() {
     map.removeLayer(marker_oeufs);
     invt.inventaire.splice(1, 1, 'https://goutetqualite.fr/5096-home_default/gros-oeufs-frais-bio-calibre-xl-x6.jpg');
     this.ramassage_oeufs=1
+	OpenPopupOeufs();
     //  Popup('AJOUTER PHOTO NUM SERIE') cf Coco qui voit de quoi je parle mdr 
     //  ¨Popup : go aller chercher les pommes chez les épiciers de l'école
   }
