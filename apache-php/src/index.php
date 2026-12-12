@@ -4,6 +4,54 @@ declare(strict_types=1);
 
 require_once 'flight/Flight.php';
 
+Flight::register('db', PDO::class, [
+    'pgsql:host=db;port=5432;dbname=mydb',
+    'postgres',
+    'postgres',
+    [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+]);
+
+const SELECT_OBJET = "
+    SELECT json_build_object(
+        'id', p.id,
+        'name', p.name,
+        'image', p.image,
+        'taille', p.taille,
+        'point', ST_AsGeoJSON(ST_Transform(p.point, 4326))::json
+    ) AS objet
+    FROM points p
+";
+
+function envoyerObjet($id) {
+    if (filter_var($id, FILTER_VALIDATE_INT) === false) {
+        Flight::json(['erreur' => 'Identifiant invalide'], 400);
+        return;
+    }
+    $req = Flight::db()->prepare(SELECT_OBJET . " WHERE p.id = :id");
+    $req->execute(['id' => $id]);
+    $json = $req->fetchColumn();
+
+    if ($json === false) {
+        Flight::json(['erreur' => 'Objet introuvable'], 404);
+        return;
+    }
+    Flight::json(json_decode($json));
+}
+
+Flight::route('GET /api/objets', function () {
+    $id = Flight::request()->query['id'];
+    if ($id !== null) {
+        envoyerObjet($id);
+        return;
+    }
+    $req = Flight::db()->query(SELECT_OBJET . " WHERE p.depart ORDER BY p.id");
+    Flight::json(array_map('json_decode', $req->fetchAll(PDO::FETCH_COLUMN)));
+});
+
+Flight::route('GET /api/objets/@id', function ($id) {
+    envoyerObjet($id);
+});
+
 Flight::route('/', function() {
     Flight::render('login');
 });
