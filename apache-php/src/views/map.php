@@ -18,7 +18,8 @@
 <body>
     <div id="corps">
         <div id="tete">
-            <div><h4><strong>Que la chasse au tresor debute </strong></h4></div>
+            <div><h4>Bienvenue, <?= htmlspecialchars($user) ?></h4></div>
+            <div><h4>Que la chasse au trésor débute !</h4></div>
                 <!-- <div><span id="temps">00:00:00</span>
                     <button id="demarrer">Démarrer</button>
                     <button id="terminer">Terminer</button> 
