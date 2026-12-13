@@ -28,6 +28,7 @@ TO DO LIST :   A COMPLETER
 - finir le chrono
 - pop up du code pour ramasser la crème (on devra pouvoir l'ouvrir et le fermer pour permettre de revoir les oeufs)
 - css de la page d'accueil
+- Il nous manque des fonctions de ramassage et de déplacement des objets dans l'inventaire
 
 */
 
@@ -122,7 +123,7 @@ var cle = new L.Icon({
 	popupAnchor: [48.86, 2.32]
 })
 var marker_cle = L.marker([48.86, 2.32], {icon: cle})
-.bindPopup("Voilà la clé ! Bien joué ! Elle va te permettre d'accéder au bureau des Ensgagé.e.s pour récupérer tes pommes !")
+//.bindPopup("Voilà la clé ! Bien joué ! Elle va te permettre d'accéder au bureau des Ensgagé.e.s pour récupérer tes pommes !")
 let ramassage_cle=0
 
 //POMMES
@@ -219,7 +220,7 @@ var PopupFarine = null;
 
 function OpenPopupFarine() {
     if (PopupFarine == null || PopupFarine.closed) {
-        PopupFarine = window.open("", "Oeufs", "width=400,height=400");
+        PopupFarine = window.open("", "Farine", "width=400,height=400");
 
         if (!PopupFarine) {
             alert("La popup a été bloquée. Autorise les popups pour ce site.");
@@ -245,6 +246,38 @@ function ClosePopupFarine() {
     PopupFarine = null;
 }
 
+
+
+var PopupCle = null;
+
+function OpenPopupCle() {
+    if (PopupCle == null || PopupCle.closed) {
+        PopupCle = window.open("", "Clé", "width=400,height=400");
+
+        if (!PopupCle) {
+            alert("La popup a été bloquée. Autorise les popups pour ce site.");
+            return;
+        }
+
+        PopupCle.document.body.innerHTML =
+            '<h1>Bravo !</h1>' +
+            '<p>Tu as trouvé un élément décisif : la clé !</p>' +
+            "<p>Elle va te permettre d'ouvrir le bureau des Ensgagé.e.s et de récupérer tes pommes. Vas-y vite !</p>" +
+            '<button id="suite">Suivant</button>';
+
+        PopupCle.document.getElementById('suite')
+            .addEventListener('click', ClosePopupCle);
+    }
+    PopupCle.focus();
+}
+
+function ClosePopupCle() {
+    if (PopupCle && !PopupCle.closed) {
+        PopupCle.close();
+    }
+    PopupCle = null;
+}
+
 //FONCTIONS DE RAMASSAGE
 marker_farine.on('click', function() {
   map.removeLayer(marker_farine);
@@ -256,27 +289,31 @@ marker_farine.on('click', function() {
 });
 
 marker_oeufs.on('click', function() {
-  if (this.ramassage_farine===1) {
+  //if (this.ramassage_farine===1) {
     map.removeLayer(marker_oeufs);
     invt.inventaire.splice(1, 1, 'https://goutetqualite.fr/5096-home_default/gros-oeufs-frais-bio-calibre-xl-x6.jpg');
     this.ramassage_oeufs=1
 	OpenPopupOeufs();
     //  Popup('AJOUTER PHOTO NUM SERIE') cf Coco qui voit de quoi je parle mdr 
     //  ¨Popup : go aller chercher les pommes chez les épiciers de l'école
-  }
+  //}
 });
 
 // Clara, le 13/12/26 : Le popup des oeufs ne marche pas mais parce que je pense que le mécanisme de blocage d'un objet ne fonctionne pas
 // Genre même quand j'ai la farine, je ne peux pas récupérer les oeufs donc je pense que c'est ça qui bloque 
 // En plus, le premier ingrédient à récupérer était censé être les oeufs, il me semble. 
+// Après vérification, c'est ce que j'ai mis entre parenthèsesqui bloquait. 
 
 
 marker_cle.on('click',function(){
-  if (this.ramassage_oeufs===1) {
-    map.removeLayer(marker_cle);
+	//if (this.ramassage_oeufs===1) {
+	map.removeLayer(marker_cle);
+	invt.inventaire.splice(2, 1, 'https://cdn.pixabay.com/photo/2020/03/11/09/40/key-4921576_960_720.png');
+	console.log(invt.inventaire);
     this.ramassage=1;
+	OpenPopupCle();
     //  Popup : 'Vous pouvez maintenant aller chercher la clé chez le gardien des sceaux de France'
-}
+//}
   });
 
 

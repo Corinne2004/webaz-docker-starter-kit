@@ -43,8 +43,14 @@
                     <p>Objet 2 :</p>
                     <img v-if="inventaire[1]" v-bind:src="inventaire[1]" style="height: 60px;">
                 </div>
-                <div id="trois"><p>Objet 3 :</p></div>
-                <div id="quatre"><p>Objet 4 :</p></div>
+                <div id="trois">
+                    <p>Objet 3 :</p>
+                    <img v-if="inventaire[2]" v-bind:src="inventaire[2]" style="height: 60px;">
+                </div>
+                <div id="quatre">
+                    <p>Objet 4 :</p>
+                    <img v-if="inventaire[3]" v-bind:src="inventaire[3]" style="height: 60px;">
+                </div>
             </div>
         </div>
 
