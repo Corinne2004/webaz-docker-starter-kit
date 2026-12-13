@@ -266,6 +266,9 @@ marker_oeufs.on('click', function() {
   }
 });
 
+// Clara, le 13/12/26 : Le popup des oeufs ne marche pas mais parce que je pense que le mécanisme de blocage d'un objet ne fonctionne pas
+// Genre même quand j'ai la farine, je ne peux pas récupérer les oeufs donc je pense que c'est ça qui bloque 
+// En plus, le premier ingrédient à récupérer était censé être les oeufs, il me semble. 
 
 
 marker_cle.on('click',function(){
