@@ -61,6 +61,22 @@ var OpenStreetMap_France = L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/
 	attribution: '&copy; OpenStreetMap France | &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 });
 
+const chaleur = L.tileLayer.wms('http://localhost:8080/geoserver/objets/wms', {
+    layers: 'objets:points',
+    styles: 'heatmap',
+    format: 'image/png',
+    transparent: true,
+    opacity: 0.8
+});
+
+document.getElementById('triche').addEventListener('change', (e) => {
+    if (e.target.checked) {
+        chaleur.addTo(map);
+    } else {
+        map.removeLayer(chaleur);
+    }
+});
+
 /*
 let secondes = 0;
 let minutes = 0;
