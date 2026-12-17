@@ -43,15 +43,15 @@
                     <img v-if="inventaire[0]" v-bind:src="inventaire[0]" style="height: 60px;">
                 </div>
                 <div id="deux">
-                    <p>Objet 2 :</p>
+                    <p>Oeufs :</p>
                     <img v-if="inventaire[1]" v-bind:src="inventaire[1]" style="height: 60px;">
                 </div>
                 <div id="trois">
-                    <p>Objet 3 :</p>
+                    <p>Pommes :</p>
                     <img v-if="inventaire[2]" v-bind:src="inventaire[2]" style="height: 60px;">
                 </div>
                 <div id="quatre">
-                    <p>Objet 4 :</p>
+                    <p>Le secret de la reine :</p>
                     <img v-if="inventaire[3]" v-bind:src="inventaire[3]" style="height: 60px;">
                 </div>
             </div>
