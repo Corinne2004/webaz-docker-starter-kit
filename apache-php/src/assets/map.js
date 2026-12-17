@@ -150,7 +150,7 @@ var pommes = new L.Icon({
   popupAnchor: [48.85,2.6]
 })
 var marker_pommes = L.marker([48.85,2.6], {icon: pommes})
-  .bindPopup("Tiens, tiens, mais que voilà ? Ce sont les pommes !")
+//bindPopup("Tiens, tiens, mais que voilà ? Ce sont les pommes !")
 let ramassage_pommes=0
 
 //CREME ANGLAISE
@@ -161,7 +161,7 @@ var creme_anglaise = new L.Icon({
   popupAnchor: [51.51,-0.09]
 })
 var marker_creme_anglaise = L.marker([51.51,-0.09], {icon: creme_anglaise})
-  .bindPopup("Tiens, tiens, mais que voilà ? C'est la crème anglaise' !")
+//.bindPopup("Tiens, tiens, mais que voilà ? C'est la crème anglaise' !")
 let ramassage_creme_anglaise=0
 
 function GererZoom() {
@@ -211,9 +211,9 @@ function OpenPopupOeufs() {
 
         PopupOeufs.document.body.innerHTML =
             '<h1>Bravo !</h1>' +
-            '<p>Tu as trouvé ton premier ingrédient : les oeufs !</p>' +
+            '<p>Tu as trouvé ton deuxième ingrédient : les oeufs !</p>' +
             '<p>Tiens donc ! Leur numéro de série est le 1926. Intéressant !</p>' +
-            "<p>Va chercher ton prochain ingrédient au grenier de l'Europe !</p>" +
+            "<p>Maintenant, va chercher de délicieuses pommes aux Ensgagé.e.s !</p>" +
             '<button id="suite">Suivant</button>';
 
         PopupOeufs.document.getElementById('suite')
@@ -245,8 +245,8 @@ function OpenPopupFarine() {
 
         PopupFarine.document.body.innerHTML =
             '<h1>Bravo !</h1>' +
-            '<p>Tu as trouvé ton deuxième ingrédient : la farine !</p>' +
-            "<p>Maintenant, va chercher de délicieuses pommes aux Ensgagé.e.s !</p>" +
+            '<p>Tu as trouvé ton premier ingrédient : la farine !</p>' +
+            "<p>Maintenant, va chercher des oeufs à Eu !</p>" +
             '<button id="suite">Suivant</button>';
 
         PopupFarine.document.getElementById('suite')
@@ -294,6 +294,41 @@ function ClosePopupCle() {
     PopupCle = null;
 }
 
+
+
+
+var PopupPommes = null;
+
+function OpenPopupPommes() {
+    if (PopupPommes== null || PopupPommes.closed) {
+        PopupPommes = window.open("", "Clé", "width=400,height=400");
+
+        if (!PopupPommes) {
+            alert("La popup a été bloquée. Autorise les popups pour ce site.");
+            return;
+        }
+
+        PopupPommes.document.body.innerHTML =
+            '<h1>Bravo !</h1>' +
+            '<p>Tu as réussi à entrer dans le bureau des Ensgagé.e.s et à récupérer les pommes !</p>' +
+            "<p>Maintenant, il est grand temps d'aller récupérer l'élément qui va faire passer cette recette d'un simple gâteau à un chef d'oeuvre gustatif ! Allons voler de la crème anglaise ! Attention, elle pourrait être bien protégée...</p>" +
+            '<button id="suite">Suivant</button>';
+
+        PopupPommes.document.getElementById('suite')
+            .addEventListener('click', ClosePopupPommes);
+    }
+    PopupPommes.focus();
+}
+
+function ClosePopupPommes() {
+    if (PopupPommes && !PopupPommes.closed) {
+        PopupPommes.close();
+    }
+    PopupPommes = null;
+}
+
+
+
 //FONCTIONS DE RAMASSAGE
 marker_farine.on('click', function() {
   map.removeLayer(marker_farine);
@@ -326,22 +361,26 @@ marker_cle.on('click',function(){
 	map.removeLayer(marker_cle);
 	invt.inventaire.splice(2, 1, 'https://cdn.pixabay.com/photo/2020/03/11/09/40/key-4921576_960_720.png');
 	console.log(invt.inventaire);
-    this.ramassage=1;
+    this.ramassage_cle=1;
 	OpenPopupCle();
     //  Popup : 'Vous pouvez maintenant aller chercher la clé chez le gardien des sceaux de France'
 //}
   });
 
 
-function recupererPommes(){
-  if (ramassage_cle=1) {
+//function recupererPommes(){
+  //if (ramassage_cle=1) {
     marker_pommes.on('click',function(){
       map.removeLayer(marker_pommes);
-      invt.inventaire.splice(2,2,'https://akpenouinternational.com/wp-content/uploads/2025/05/Pomme-removebg-preview.png');
+	  invt.inventaire.splice(2, 1, null);
+      invt.inventaire.splice(2, 1, 'https://akpenouinternational.com/wp-content/uploads/2025/05/Pomme-removebg-preview.png');
+	  console.log(invt.inventaire);
+	  this.ramassage_pommes = 1;
+	  OpenPopupPommes();
     // Popup : 'Bravo vous avez réussi à débloquer les pommes ! Essayez maintenant de trouver le secret le plus gardé d'Angleterre'
     })
-  }
-}
+  //}
+//}
 
 
 /*
