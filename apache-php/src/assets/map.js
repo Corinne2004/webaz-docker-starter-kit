@@ -198,6 +198,38 @@ const invt = app.mount('#inv'); // mount renvoie l'objet qui contient les donné
 
 //POP-UPS POUR LES OBJETS
 
+var PopupFarine = null;
+
+function OpenPopupFarine() {
+    if (PopupFarine == null || PopupFarine.closed) {
+        PopupFarine = window.open("", "Farine", "width=400,height=400");
+
+        if (!PopupFarine) {
+            alert("La popup a été bloquée. Autorise les popups pour ce site.");
+            return;
+        }
+
+        PopupFarine.document.body.innerHTML =
+            '<h1>Bravo !</h1>' +
+            '<p>Tu as trouvé ton premier ingrédient : la farine !</p>' +
+            "<p>Maintenant, va chercher des oeufs à Eu !</p>" +
+            '<button id="suite">Suivant</button>';
+
+        PopupFarine.document.getElementById('suite')
+            .addEventListener('click', ClosePopupFarine);
+    }
+    PopupFarine.focus();
+}
+
+function ClosePopupFarine() {
+    if (PopupFarine && !PopupFarine.closed) {
+        PopupFarine.close();
+    }
+    PopupFarine = null;
+}
+
+
+
 var PopupOeufs = null;
 
 function OpenPopupOeufs() {
@@ -229,38 +261,6 @@ function ClosePopupOeufs() {
     PopupOeufs = null;
 }
 
-
-
-
-var PopupFarine = null;
-
-function OpenPopupFarine() {
-    if (PopupFarine == null || PopupFarine.closed) {
-        PopupFarine = window.open("", "Farine", "width=400,height=400");
-
-        if (!PopupFarine) {
-            alert("La popup a été bloquée. Autorise les popups pour ce site.");
-            return;
-        }
-
-        PopupFarine.document.body.innerHTML =
-            '<h1>Bravo !</h1>' +
-            '<p>Tu as trouvé ton premier ingrédient : la farine !</p>' +
-            "<p>Maintenant, va chercher des oeufs à Eu !</p>" +
-            '<button id="suite">Suivant</button>';
-
-        PopupFarine.document.getElementById('suite')
-            .addEventListener('click', ClosePopupFarine);
-    }
-    PopupFarine.focus();
-}
-
-function ClosePopupFarine() {
-    if (PopupFarine && !PopupFarine.closed) {
-        PopupFarine.close();
-    }
-    PopupFarine = null;
-}
 
 
 
