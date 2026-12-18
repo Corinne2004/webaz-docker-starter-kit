@@ -118,7 +118,7 @@ var farine = new L.Icon({
 })
 var marker_farine = L.marker([50.45,30.52], {icon: farine})
   //.bindPopup("Tiens, tiens, mais que voilà ? C'est la farine !") les popup n'apparaissent pas quand on les récupère
-ramassage_farine=false 
+let ramassage_farine=false 
 
 //OEUFS
 var oeufs = new L.Icon({
@@ -129,7 +129,7 @@ var oeufs = new L.Icon({
 })
 var marker_oeufs = L.marker([50.05,1.42], {icon: oeufs})
   //.bindPopup("Tiens, tiens, mais que voilà ? Ce sont les oeufs !")
-ramassage_oeufs=false
+let ramassage_oeufs=false
 
 //CLE
 var cle = new L.Icon({
@@ -140,7 +140,7 @@ var cle = new L.Icon({
 })
 var marker_cle = L.marker([48.86, 2.32], {icon: cle})
 //.bindPopup("Voilà la clé ! Bien joué ! Elle va te permettre d'accéder au bureau des Ensgagé.e.s pour récupérer tes pommes !")
-ramassage_cle=false
+
 
 //POMMES
 var pommes = new L.Icon({
@@ -151,7 +151,7 @@ var pommes = new L.Icon({
 })
 var marker_pommes = L.marker([48.85,2.6], {icon: pommes})
 //bindPopup("Tiens, tiens, mais que voilà ? Ce sont les pommes !")
-ramassage_pommes=false
+let ramassage_pommes=false
 
 //CREME ANGLAISE
 var creme_anglaise = new L.Icon({
@@ -162,7 +162,6 @@ var creme_anglaise = new L.Icon({
 })
 var marker_creme_anglaise = L.marker([51.51,-0.09], {icon: creme_anglaise})
 //.bindPopup("Tiens, tiens, mais que voilà ? C'est la crème anglaise' !")
-ramassage_creme_anglaise=false
 
 function GererZoom() {
   const zoom = map.getZoom();
@@ -301,7 +300,7 @@ var PopupPommes = null;
 
 function OpenPopupPommes() {
     if (PopupPommes== null || PopupPommes.closed) {
-        PopupPommes = window.open("", "Clé", "width=400,height=400");
+        PopupPommes = window.open("", "Pommes", "width=400,height=400");
 
         if (!PopupPommes) {
             alert("La popup a été bloquée. Autorise les popups pour ce site.");
@@ -329,26 +328,70 @@ function ClosePopupPommes() {
 
 
 
+var PopupCreme = null;
+var CodeCreme = "1926";
+
+function OpenPopupCreme() {
+    if (PopupCreme == null || PopupCreme.closed) {
+        PopupCreme = window.open("", "Crème anglaise", "width=400,height=400");
+
+        if (!PopupCreme) {
+            alert("La popup a été bloquée. Autorise les popups pour ce site.");
+            return;
+        }
+
+        PopupCreme.document.body.innerHTML =
+            '<h1>Bravo !</h1>' +
+            '<p>Tu as réussi à mettre la main sur la célèbre crème anglaise !</p>' +
+            '<p>Mais, il te faut donner le code pour la récupérer :</p>' +
+            '<label>Code : <input type="text" id="code" required></label>' +
+            '<button id="suite">Suivant</button>' +
+            '<p id="erreur" style="color: red;"></p>';
+
+        PopupCreme.document.getElementById('suite')
+            .addEventListener('click', VerifierCodeCreme);
+    }
+    PopupCreme.focus();
+}
+
+function VerifierCodeCreme() {
+    var saisie = PopupCreme.document.getElementById('code').value.trim();
+
+    if (saisie === CodeCreme) {
+        ClosePopupCreme();
+        map.removeLayer(marker_creme_anglaise);
+        invt.inventaire.splice(3, 1, 'https://lacuisinedegeraldine.fr/wp-content/uploads/2026/02/creme-anglaise-a-la-vanille-32-scaled.jpg');
+        console.log(invt.inventaire);
+    } else {
+        PopupCreme.document.getElementById('erreur').textContent = "Mauvais code, essaie encore !";
+    }
+}
+
+function ClosePopupCreme() {
+    if (PopupCreme && !PopupCreme.closed) {
+        PopupCreme.close();
+    }
+    PopupCreme = null;
+}
+
+
+
 //FONCTIONS DE RAMASSAGE
+
 
 marker_farine.on('click', function() {
   map.removeLayer(marker_farine);
   invt.inventaire.splice(0, 1, 'https://www.francine.com/wp-content/uploads/2022/04/2024_03_07-3D_Francine_Farine-Engagee_LabelRouge_1kg-1-e1724941755796.png');
   OpenPopupFarine();
-  this.ramassage_oeufs=true;
-  // Popup: Tiens, tiens, mais que voilà ? C'est la farine ! Il nous manque encore des ingredients ! Essayez d'aller
-  // les trouver dans la ville qui leur rend hommage
+  ramassage_farine=true;
 });
 
 marker_oeufs.on('click', function() {
-  if (this.ramassage_oeufs=true) {
+  if (ramassage_farine===true) {
     map.removeLayer(marker_oeufs);
     invt.inventaire.splice(1, 1, 'https://goutetqualite.fr/5096-home_default/gros-oeufs-frais-bio-calibre-xl-x6.jpg');
 	OpenPopupOeufs();
-    this.ramassage_cle=true;
-    //  Popup('AJOUTER PHOTO NUM SERIE') cf Coco qui voit de quoi je parle mdr 
-    //  ¨Popup : go aller chercher les pommes chez les épiciers de l'école
-  //}
+    ramassage_oeufs=true;
 }});
 
 // Clara, le 13/12/26 : Le popup des oeufs ne marche pas mais parce que je pense que le mécanisme de blocage d'un objet ne fonctionne pas
@@ -358,29 +401,28 @@ marker_oeufs.on('click', function() {
 
 
 marker_cle.on('click',function(){
-	if (this.ramassage_oeufs=true) {
+	if (ramassage_oeufs===true) {
 	    map.removeLayer(marker_cle);
 	    invt.inventaire.splice(2, 1, 'https://cdn.pixabay.com/photo/2020/03/11/09/40/key-4921576_960_720.png');
 	    console.log(invt.inventaire);
-        this.ramassage_pommes=true;
+        ramassage_pommes=true;
 	    OpenPopupCle();
-    //  Popup : 'Vous pouvez maintenant aller chercher la clé chez le gardien des sceaux de France'
 }});
 
+marker_pommes.on('click', function() {
+  if (!ramassage_pommes) {
+	alert("Il te faut d'abord la clé !");
+	return;
+  }
+  map.removeLayer(marker_pommes);
+  invt.inventaire.splice(2, 1, 'https://akpenouinternational.com/wp-content/uploads/2025/05/Pomme-removebg-preview.png');
+  console.log(invt.inventaire);
+  OpenPopupPommes();
+});
 
-function recupererPommes(){
-  if (this.ramassage_pommes=true) {
-    marker_pommes.on('click',function(){
-      map.removeLayer(marker_pommes);
-	  invt.inventaire.splice(2, 1, null);
-      invt.inventaire.splice(2, 1, 'https://akpenouinternational.com/wp-content/uploads/2025/05/Pomme-removebg-preview.png');
-	  console.log(invt.inventaire);
-	  this.ramassage_creme_anglaise = true;
-	  OpenPopupPommes();
-    // Popup : 'Bravo vous avez réussi à débloquer les pommes ! Essayez maintenant de trouver le secret le plus gardé d'Angleterre'
-})}};
-
-
+marker_creme_anglaise.on('click', function() {
+	OpenPopupCreme();
+});
 
 /*
 IDEES :
