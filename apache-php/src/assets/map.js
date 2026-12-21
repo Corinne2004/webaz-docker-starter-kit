@@ -78,6 +78,8 @@ document.getElementById('triche').addEventListener('change', (e) => {
 });
 
 
+// CHRONO
+
 let secondes = 0;
 let minutes = 0;
 let heures = 0;
@@ -102,6 +104,19 @@ function demarrerChronometre() {
         tempsAffiche.textContent = `${String(heures).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secondes).padStart(2, '0')}`;
     }, 1000);
 }
+
+
+// CALCUL DU SCORE
+
+let score = null;
+
+function calculerScore() {
+    const totalSecondes = heures * 3600 + minutes * 60 + secondes;
+    const SCORE_MAX = 1000;
+    const PENALITE_PAR_SECONDE = 100/60;
+    return Math.max(0, SCORE_MAX - totalSecondes * PENALITE_PAR_SECONDE);
+}
+
 
 
 //FARINE
@@ -360,6 +375,8 @@ function VerifierCodeCreme() {
 
     if (saisie === CodeCreme) {
         clearInterval(interval); // arrêt du chrono
+		score = calculerScore(); // on calcule le score dès que le chrono s'arrête
+		document.getElementById('btnScore').style.display = 'inline-block'; // pour afficher le bouton "voir mon score"
         ClosePopupCreme();
         map.removeLayer(marker_creme_anglaise);
         invt.inventaire.splice(3, 1, 'https://lacuisinedegeraldine.fr/wp-content/uploads/2026/02/creme-anglaise-a-la-vanille-32-scaled.jpg');
@@ -377,6 +394,31 @@ function ClosePopupCreme() {
 }
 
 
+
+// POPUP POUR LE SCORE
+var PopupScore = null;
+
+function OpenPopupScore() {
+    if (PopupScore == null || PopupScore.closed) {
+        PopupScore = window.open("", "Score", "width=400,height=300");
+
+        if (!PopupScore) {
+            alert("La popup a été bloquée. Autorise les popups pour ce site.");
+            return;
+        }
+    }
+
+    PopupScore.document.body.innerHTML =
+        '<h1>Ton score</h1>' +
+        '<p>Temps : ' + document.getElementById('temps').textContent + '</p>' +
+        '<p><strong>' + score + ' points</strong></p>';
+
+    PopupScore.focus();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('btnScore').addEventListener('click', OpenPopupScore);
+});
 
 
 //FONCTIONS DE RAMASSAGE

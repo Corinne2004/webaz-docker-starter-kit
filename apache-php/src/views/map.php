@@ -24,6 +24,7 @@
                 <input type="checkbox" id="triche"> Je triche !
             </label>
                 <div><span id="temps">00:00:00</span>
+                <button id="btnScore" style="display: none;" onclick="OpenPopupScore()">Voir mon score</button>
                 </div> 
         </div>
     <!--<div id="cadre_carte">
