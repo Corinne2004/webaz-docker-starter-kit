@@ -23,10 +23,8 @@
             <label>
                 <input type="checkbox" id="triche"> Je triche !
             </label>
-                <!-- <div><span id="temps">00:00:00</span>
-                    <button id="demarrer">Démarrer</button>
-                    <button id="terminer">Terminer</button> 
-                </div> -->
+                <div><span id="temps">00:00:00</span>
+                </div> 
         </div>
     <!--<div id="cadre_carte">
         <div id="map"></div>

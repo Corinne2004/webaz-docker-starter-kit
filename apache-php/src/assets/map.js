@@ -77,7 +77,7 @@ document.getElementById('triche').addEventListener('change', (e) => {
     }
 });
 
-/*
+
 let secondes = 0;
 let minutes = 0;
 let heures = 0;
@@ -99,15 +99,10 @@ function demarrerChronometre() {
             minutes = 0;
             heures++;
         }
-        tempsAffiche.innerHTML = `${String(heures).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secondes).padStart(2, '0')}`;
+        tempsAffiche.textContent = `${String(heures).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secondes).padStart(2, '0')}`;
     }, 1000);
 }
 
-demarrerBtn.addEventListener('click', demarrerChronometre);
-terminerBtn.addEventListener('click', () => {
-    clearInterval(interval);
-});
-*/
 
 //FARINE
 var farine = new L.Icon({
@@ -194,6 +189,10 @@ const app = Vue.createApp({
 });
 
 const invt = app.mount('#inv'); // mount renvoie l'objet qui contient les données
+
+// LANCEMENT DU CHRONO
+
+marker_farine.addEventListener('click', demarrerChronometre);
 
 //POP-UPS POUR LES OBJETS
 
@@ -333,7 +332,7 @@ var CodeCreme = "1926";
 
 function OpenPopupCreme() {
     if (PopupCreme == null || PopupCreme.closed) {
-        PopupCreme = window.open("", "Crème anglaise", "width=400,height=400");
+        PopupCreme = window.open("", "CremeAnglaise", "width=400,height=400");
 
         if (!PopupCreme) {
             alert("La popup a été bloquée. Autorise les popups pour ce site.");
@@ -355,9 +354,12 @@ function OpenPopupCreme() {
 }
 
 function VerifierCodeCreme() {
+    if (!PopupCreme || PopupCreme.closed) return;
+
     var saisie = PopupCreme.document.getElementById('code').value.trim();
 
     if (saisie === CodeCreme) {
+        clearInterval(interval); // arrêt du chrono
         ClosePopupCreme();
         map.removeLayer(marker_creme_anglaise);
         invt.inventaire.splice(3, 1, 'https://lacuisinedegeraldine.fr/wp-content/uploads/2026/02/creme-anglaise-a-la-vanille-32-scaled.jpg');
@@ -373,6 +375,7 @@ function ClosePopupCreme() {
     }
     PopupCreme = null;
 }
+
 
 
 
