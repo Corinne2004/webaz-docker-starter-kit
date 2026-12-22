@@ -1,8 +1,15 @@
-#règles{
-
+body{
+    background-image : url("https://image.winudf.com/v2/image/Y29tLkFwcGxlTGl2ZVdhbGxwYXBlcl9zY3JlZW5fNV8xNTM4MTU1MzY0XzA3Ng/screen-5.jpg?fakeurl=1&type=.jpg");
+    background-size : cover;
+    font-family: Georgia, serif;
 }
 
 
-#Identif{
-    
+
+h3{
+    font-size : 4em;
+}
+
+button:hover {
+  background: blue;
 }
