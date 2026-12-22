@@ -30,16 +30,32 @@ h2{
     font-size : 2em;
 }
 
+#Identif{
+    display: flex;   
+    justify-content: flex-end; 
+    gap : 30px;
+}
+
+#Identif p{
+    font-size : 2.4em;
+    text-shadow:
+        -1px -1px 0 rgba(179,255,201,0.2),
+        1px -1px 0 rgba(179,255,201,0.2),
+        -1px  1px 0 rgba(179,255,201,0.2),
+        1px  1px 0 rgba(179,255,201,0.2);
+    background :rgba(179,255,201,0.7);
+    border-radius: 10px;
+}
+
 button {
     background-image : url("https://cdn.pixabay.com/photo/2016/03/31/20/37/button-1295902_1280.png");
     background-size: cover; 
-    width: 50px;                       
-    height: 50px;
+    width: 100px;                       
+    height: 100px;
     border-radius: 100px;
-    display: flex;       
-    justify-content: center;
     cursor: pointer;
 }
+
 button:hover {
     filter: brightness(90%) grayscale(20%); 
 }

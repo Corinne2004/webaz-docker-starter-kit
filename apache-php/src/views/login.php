@@ -24,6 +24,7 @@
     <div id="Identif" v-cloak>
     <p v-if="utilisateur">Connecté en tant que {{ utilisateur }}</p>
     <template v-else>
+        <p > C'est parti ! </p>
         <button @click="ouvrirPopup"></button>
     </template>
 </div>
