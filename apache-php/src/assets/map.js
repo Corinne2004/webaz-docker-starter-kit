@@ -77,7 +77,9 @@ document.getElementById('triche').addEventListener('change', (e) => {
     }
 });
 
-/*
+
+// CHRONO
+
 let secondes = 0;
 let minutes = 0;
 let heures = 0;
@@ -99,15 +101,23 @@ function demarrerChronometre() {
             minutes = 0;
             heures++;
         }
-        tempsAffiche.innerHTML = `${String(heures).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secondes).padStart(2, '0')}`;
+        tempsAffiche.textContent = `${String(heures).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secondes).padStart(2, '0')}`;
     }, 1000);
 }
 
-demarrerBtn.addEventListener('click', demarrerChronometre);
-terminerBtn.addEventListener('click', () => {
-    clearInterval(interval);
-});
-*/
+
+// CALCUL DU SCORE
+
+let score = null;
+
+function calculerScore() {
+    const totalSecondes = heures * 3600 + minutes * 60 + secondes;
+    const SCORE_MAX = 1000;
+    const PENALITE_PAR_SECONDE = 100/60;
+    return Math.max(0, SCORE_MAX - totalSecondes * PENALITE_PAR_SECONDE);
+}
+
+
 
 //FARINE
 var farine = new L.Icon({
@@ -118,7 +128,7 @@ var farine = new L.Icon({
 })
 var marker_farine = L.marker([50.45,30.52], {icon: farine})
   //.bindPopup("Tiens, tiens, mais que voilà ? C'est la farine !") les popup n'apparaissent pas quand on les récupère
-let ramassage_farine=0
+let ramassage_farine=false 
 
 //OEUFS
 var oeufs = new L.Icon({
@@ -129,7 +139,7 @@ var oeufs = new L.Icon({
 })
 var marker_oeufs = L.marker([50.05,1.42], {icon: oeufs})
   //.bindPopup("Tiens, tiens, mais que voilà ? Ce sont les oeufs !")
-let ramassage_oeufs=0
+let ramassage_oeufs=false
 
 //CLE
 var cle = new L.Icon({
@@ -140,7 +150,7 @@ var cle = new L.Icon({
 })
 var marker_cle = L.marker([48.86, 2.32], {icon: cle})
 //.bindPopup("Voilà la clé ! Bien joué ! Elle va te permettre d'accéder au bureau des Ensgagé.e.s pour récupérer tes pommes !")
-let ramassage_cle=0
+
 
 //POMMES
 var pommes = new L.Icon({
@@ -150,8 +160,8 @@ var pommes = new L.Icon({
   popupAnchor: [48.85,2.6]
 })
 var marker_pommes = L.marker([48.85,2.6], {icon: pommes})
-  .bindPopup("Tiens, tiens, mais que voilà ? Ce sont les pommes !")
-let ramassage_pommes=0
+//bindPopup("Tiens, tiens, mais que voilà ? Ce sont les pommes !")
+let ramassage_pommes=false
 
 //CREME ANGLAISE
 var creme_anglaise = new L.Icon({
@@ -161,8 +171,7 @@ var creme_anglaise = new L.Icon({
   popupAnchor: [51.51,-0.09]
 })
 var marker_creme_anglaise = L.marker([51.51,-0.09], {icon: creme_anglaise})
-  .bindPopup("Tiens, tiens, mais que voilà ? C'est la crème anglaise' !")
-let ramassage_creme_anglaise=0
+//.bindPopup("Tiens, tiens, mais que voilà ? C'est la crème anglaise' !")
 
 function GererZoom() {
   const zoom = map.getZoom();
@@ -196,7 +205,43 @@ const app = Vue.createApp({
 
 const invt = app.mount('#inv'); // mount renvoie l'objet qui contient les données
 
+// LANCEMENT DU CHRONO
+
+marker_farine.addEventListener('click', demarrerChronometre);
+
 //POP-UPS POUR LES OBJETS
+
+var PopupFarine = null;
+
+function OpenPopupFarine() {
+    if (PopupFarine == null || PopupFarine.closed) {
+        PopupFarine = window.open("", "Farine", "width=400,height=400");
+
+        if (!PopupFarine) {
+            alert("La popup a été bloquée. Autorise les popups pour ce site.");
+            return;
+        }
+
+        PopupFarine.document.body.innerHTML =
+            '<h1>Bravo !</h1>' +
+            '<p>Tu as trouvé ton premier ingrédient : la farine !</p>' +
+            "<p>Maintenant, va chercher des oeufs à Eu !</p>" +
+            '<button id="suite">Suivant</button>';
+
+        PopupFarine.document.getElementById('suite')
+            .addEventListener('click', ClosePopupFarine);
+    }
+    PopupFarine.focus();
+}
+
+function ClosePopupFarine() {
+    if (PopupFarine && !PopupFarine.closed) {
+        PopupFarine.close();
+    }
+    PopupFarine = null;
+}
+
+
 
 var PopupOeufs = null;
 
@@ -211,9 +256,9 @@ function OpenPopupOeufs() {
 
         PopupOeufs.document.body.innerHTML =
             '<h1>Bravo !</h1>' +
-            '<p>Tu as trouvé ton premier ingrédient : les oeufs !</p>' +
+            '<p>Tu as trouvé ton deuxième ingrédient : les oeufs !</p>' +
             '<p>Tiens donc ! Leur numéro de série est le 1926. Intéressant !</p>' +
-            "<p>Va chercher ton prochain ingrédient au grenier de l'Europe !</p>" +
+            "<p>Maintenant, va chercher de délicieuses pommes aux Ensgagé.e.s !</p>" +
             '<button id="suite">Suivant</button>';
 
         PopupOeufs.document.getElementById('suite')
@@ -229,38 +274,6 @@ function ClosePopupOeufs() {
     PopupOeufs = null;
 }
 
-
-
-
-var PopupFarine = null;
-
-function OpenPopupFarine() {
-    if (PopupFarine == null || PopupFarine.closed) {
-        PopupFarine = window.open("", "Farine", "width=400,height=400");
-
-        if (!PopupFarine) {
-            alert("La popup a été bloquée. Autorise les popups pour ce site.");
-            return;
-        }
-
-        PopupFarine.document.body.innerHTML =
-            '<h1>Bravo !</h1>' +
-            '<p>Tu as trouvé ton deuxième ingrédient : la farine !</p>' +
-            "<p>Maintenant, va chercher de délicieuses pommes aux Ensgagé.e.s !</p>" +
-            '<button id="suite">Suivant</button>';
-
-        PopupFarine.document.getElementById('suite')
-            .addEventListener('click', ClosePopupFarine);
-    }
-    PopupFarine.focus();
-}
-
-function ClosePopupFarine() {
-    if (PopupFarine && !PopupFarine.closed) {
-        PopupFarine.close();
-    }
-    PopupFarine = null;
-}
 
 
 
@@ -294,26 +307,137 @@ function ClosePopupCle() {
     PopupCle = null;
 }
 
+
+
+
+var PopupPommes = null;
+
+function OpenPopupPommes() {
+    if (PopupPommes== null || PopupPommes.closed) {
+        PopupPommes = window.open("", "Pommes", "width=400,height=400");
+
+        if (!PopupPommes) {
+            alert("La popup a été bloquée. Autorise les popups pour ce site.");
+            return;
+        }
+
+        PopupPommes.document.body.innerHTML =
+            '<h1>Bravo !</h1>' +
+            '<p>Tu as réussi à entrer dans le bureau des Ensgagé.e.s et à récupérer les pommes !</p>' +
+            "<p>Maintenant, il est grand temps d'aller récupérer l'élément qui va faire passer cette recette d'un simple gâteau à un chef d'oeuvre gustatif ! Allons voler de la crème anglaise ! Attention, elle pourrait être bien protégée...</p>" +
+            '<button id="suite">Suivant</button>';
+
+        PopupPommes.document.getElementById('suite')
+            .addEventListener('click', ClosePopupPommes);
+    }
+    PopupPommes.focus();
+}
+
+function ClosePopupPommes() {
+    if (PopupPommes && !PopupPommes.closed) {
+        PopupPommes.close();
+    }
+    PopupPommes = null;
+}
+
+
+
+var PopupCreme = null;
+var CodeCreme = "1926";
+
+function OpenPopupCreme() {
+    if (PopupCreme == null || PopupCreme.closed) {
+        PopupCreme = window.open("", "CremeAnglaise", "width=400,height=400");
+
+        if (!PopupCreme) {
+            alert("La popup a été bloquée. Autorise les popups pour ce site.");
+            return;
+        }
+
+        PopupCreme.document.body.innerHTML =
+            '<h1>Bravo !</h1>' +
+            '<p>Tu as réussi à mettre la main sur la célèbre crème anglaise !</p>' +
+            '<p>Mais, il te faut donner le code pour la récupérer :</p>' +
+            '<label>Code : <input type="text" id="code" required></label>' +
+            '<button id="suite">Suivant</button>' +
+            '<p id="erreur" style="color: red;"></p>';
+
+        PopupCreme.document.getElementById('suite')
+            .addEventListener('click', VerifierCodeCreme);
+    }
+    PopupCreme.focus();
+}
+
+function VerifierCodeCreme() {
+    if (!PopupCreme || PopupCreme.closed) return;
+
+    var saisie = PopupCreme.document.getElementById('code').value.trim();
+
+    if (saisie === CodeCreme) {
+        clearInterval(interval); // arrêt du chrono
+		score = calculerScore(); // on calcule le score dès que le chrono s'arrête
+		document.getElementById('btnScore').style.display = 'inline-block'; // pour afficher le bouton "voir mon score"
+        ClosePopupCreme();
+        map.removeLayer(marker_creme_anglaise);
+        invt.inventaire.splice(3, 1, 'https://lacuisinedegeraldine.fr/wp-content/uploads/2026/02/creme-anglaise-a-la-vanille-32-scaled.jpg');
+        console.log(invt.inventaire);
+    } else {
+        PopupCreme.document.getElementById('erreur').textContent = "Mauvais code, essaie encore !";
+    }
+}
+
+function ClosePopupCreme() {
+    if (PopupCreme && !PopupCreme.closed) {
+        PopupCreme.close();
+    }
+    PopupCreme = null;
+}
+
+
+
+// POPUP POUR LE SCORE
+var PopupScore = null;
+
+function OpenPopupScore() {
+    if (PopupScore == null || PopupScore.closed) {
+        PopupScore = window.open("", "Score", "width=400,height=300");
+
+        if (!PopupScore) {
+            alert("La popup a été bloquée. Autorise les popups pour ce site.");
+            return;
+        }
+    }
+
+    PopupScore.document.body.innerHTML =
+        '<h1>Ton score</h1>' +
+        '<p>Temps : ' + document.getElementById('temps').textContent + '</p>' +
+        '<p><strong>' + score + ' points</strong></p>';
+
+    PopupScore.focus();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('btnScore').addEventListener('click', OpenPopupScore);
+});
+
+
 //FONCTIONS DE RAMASSAGE
+
+
 marker_farine.on('click', function() {
   map.removeLayer(marker_farine);
   invt.inventaire.splice(0, 1, 'https://www.francine.com/wp-content/uploads/2022/04/2024_03_07-3D_Francine_Farine-Engagee_LabelRouge_1kg-1-e1724941755796.png');
-  this.ramassage_farine=1
   OpenPopupFarine();
-  // Popup: Tiens, tiens, mais que voilà ? C'est la farine ! Il nous manque encore des ingredients ! Essayez d'aller
-  // les trouver dans la ville qui leur rend hommage
+  ramassage_farine=true;
 });
 
 marker_oeufs.on('click', function() {
-  //if (this.ramassage_farine===1) {
+  if (ramassage_farine===true) {
     map.removeLayer(marker_oeufs);
     invt.inventaire.splice(1, 1, 'https://goutetqualite.fr/5096-home_default/gros-oeufs-frais-bio-calibre-xl-x6.jpg');
-    this.ramassage_oeufs=1
 	OpenPopupOeufs();
-    //  Popup('AJOUTER PHOTO NUM SERIE') cf Coco qui voit de quoi je parle mdr 
-    //  ¨Popup : go aller chercher les pommes chez les épiciers de l'école
-  //}
-});
+    ramassage_oeufs=true;
+}});
 
 // Clara, le 13/12/26 : Le popup des oeufs ne marche pas mais parce que je pense que le mécanisme de blocage d'un objet ne fonctionne pas
 // Genre même quand j'ai la farine, je ne peux pas récupérer les oeufs donc je pense que c'est ça qui bloque 
@@ -322,27 +446,28 @@ marker_oeufs.on('click', function() {
 
 
 marker_cle.on('click',function(){
-	//if (this.ramassage_oeufs===1) {
-	map.removeLayer(marker_cle);
-	invt.inventaire.splice(2, 1, 'https://cdn.pixabay.com/photo/2020/03/11/09/40/key-4921576_960_720.png');
-	console.log(invt.inventaire);
-    this.ramassage=1;
-	OpenPopupCle();
-    //  Popup : 'Vous pouvez maintenant aller chercher la clé chez le gardien des sceaux de France'
-//}
-  });
+	if (ramassage_oeufs===true) {
+	    map.removeLayer(marker_cle);
+	    invt.inventaire.splice(2, 1, 'https://cdn.pixabay.com/photo/2020/03/11/09/40/key-4921576_960_720.png');
+	    console.log(invt.inventaire);
+        ramassage_pommes=true;
+	    OpenPopupCle();
+}});
 
-
-function recupererPommes(){
-  if (ramassage_cle=1) {
-    marker_pommes.on('click',function(){
-      map.removeLayer(marker_pommes);
-      invt.inventaire.splice(2,2,'https://akpenouinternational.com/wp-content/uploads/2025/05/Pomme-removebg-preview.png');
-    // Popup : 'Bravo vous avez réussi à débloquer les pommes ! Essayez maintenant de trouver le secret le plus gardé d'Angleterre'
-    })
+marker_pommes.on('click', function() {
+  if (!ramassage_pommes) {
+	alert("Il te faut d'abord la clé !");
+	return;
   }
-}
+  map.removeLayer(marker_pommes);
+  invt.inventaire.splice(2, 1, 'https://akpenouinternational.com/wp-content/uploads/2025/05/Pomme-removebg-preview.png');
+  console.log(invt.inventaire);
+  OpenPopupPommes();
+});
 
+marker_creme_anglaise.on('click', function() {
+	OpenPopupCreme();
+});
 
 /*
 IDEES :

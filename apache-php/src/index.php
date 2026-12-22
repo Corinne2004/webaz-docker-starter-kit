@@ -19,7 +19,7 @@ const SELECT_OBJET = "
         'name', p.name,
         'image', p.image,
         'taille', p.taille,
-        'geom', ST_AsGeoJSON(ST_Transform(p.geom, 4326))::json
+        'geom', ST_AsGeoJSON(ST_Transform(p.point, 4326))::json
     ) AS objet
     FROM points p
 ";

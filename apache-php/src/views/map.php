@@ -23,10 +23,9 @@
             <label>
                 <input type="checkbox" id="triche"> Je triche !
             </label>
-                <!-- <div><span id="temps">00:00:00</span>
-                    <button id="demarrer">Démarrer</button>
-                    <button id="terminer">Terminer</button> 
-                </div> -->
+                <div><span id="temps">00:00:00</span>
+                <button id="btnScore" style="display: none;" onclick="OpenPopupScore()">Voir mon score</button>
+                </div> 
         </div>
     <!--<div id="cadre_carte">
         <div id="map"></div>
@@ -43,15 +42,15 @@
                     <img v-if="inventaire[0]" v-bind:src="inventaire[0]" style="height: 60px;">
                 </div>
                 <div id="deux">
-                    <p>Objet 2 :</p>
+                    <p>Oeufs :</p>
                     <img v-if="inventaire[1]" v-bind:src="inventaire[1]" style="height: 60px;">
                 </div>
                 <div id="trois">
-                    <p>Objet 3 :</p>
+                    <p>Pommes :</p>
                     <img v-if="inventaire[2]" v-bind:src="inventaire[2]" style="height: 60px;">
                 </div>
                 <div id="quatre">
-                    <p>Objet 4 :</p>
+                    <p>Le secret de la reine :</p>
                     <img v-if="inventaire[3]" v-bind:src="inventaire[3]" style="height: 60px;">
                 </div>
             </div>
