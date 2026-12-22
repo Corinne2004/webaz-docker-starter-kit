@@ -9,20 +9,22 @@
   <body>
     <div id="corps">
 
-    <div id="regles">
-        <h3>Pomme de reinette et pomme d'happy</h3>
-        <h4>Règles du jeu </h4>
-        <p>Bienvenue dans notre charmant jeu où votre mission, si vous l'acceptez, sera de réunir les ingrédients pour une merveilleuse recette de gâteau aux pommes. Vous aurez quatre précieux ingrédients à réunir mais attention : certains sont bloqués et nécessitent un code ou un autre objet pour être débloqués. Vous serez chronométrés pendant toute la durée de cette mission. Réunissez les ingrédients le plus vite possible pour faire le meilleure score !</p>
-        <h4>Bonne chance !</h4>
-        <p>Pour votre premier ingrédient, rendez-vous dans la charmante ville d'Eu !</p>
+    <div id="explications">
+        <h1>Pomme de reinette et pomme d'happy</h1>
+        <div id="regles">
+            <h2>Règles du jeu </h2>
+            <p>Bienvenue dans notre charmant jeu où votre mission, si vous l'acceptez, sera de réunir les ingrédients pour une merveilleuse recette de gâteau aux pommes. Vous aurez quatre précieux ingrédients à réunir mais attention : certains sont bloqués et nécessitent un code ou un autre objet pour être débloqués.</p>
+            <p>Vous serez chronométrés pendant toute la durée de cette mission. <br>Réunissez les ingrédients le plus vite possible pour faire le meilleur score !</p>
+            <p>Pour votre premier ingrédient, rendez-vous dans la charmante ville d'Eu !</p>
+            <h3>Bonne chance !</h3>
+        </div>
     </div>
 
 
     <div id="Identif" v-cloak>
     <p v-if="utilisateur">Connecté en tant que {{ utilisateur }}</p>
     <template v-else>
-        <p>Non connecté</p>
-        <button @click="ouvrirPopup">Jouer</button>
+        <button @click="ouvrirPopup"></button>
     </template>
 </div>
 
