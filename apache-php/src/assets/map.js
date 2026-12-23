@@ -1,34 +1,9 @@
 /*
-CE QUE LOULOU A FAIT :
-Le chrono a été mis. Pour le moment c'est lié à un bouton démarrer, arrêter (pause) et reset pour tester si  ça fonctionne mais 
-à termes ils ne devraientplus apparaitre. Le démarrer serait lié au clic sur "jouer", arrêter quand on ramasse la crème
-anglais et reset à un bouton réinitialiser si on veut recommencer à jouer (que la partie soit terminée ou non).
 
-J'ai terminé de ré-arranger le css, ce qui est laissé enntre commentaires dans le map.css doit le rester car ça gêne... 
-Même si je ne sais pas pourquoi, sachant que la map qu'on importe a déjà un css attribué qui nous dérange. J'irai surement
-voir Coindet lundi ou mardi pour lui poser quelques questions pour comprendre.
-
-J'ai aussi créé des conditions de ramassage d'objets mais je ne peux pas les tester pour le moment donc ça reste à checker,
-si ça ne fonctionne pas, mettez les fonctions de ramassages en commentaires. Je ne le fais pas pour le moment pour
-la visibilité pour les pop up que Clara doit faire. 
-En tout cas l'idée c'est qu'on a des variables ramassages_X qui valent 0 quand l'objet n'est pas recup et 1 quand il l'est.
-Sachant qu'il devient égal à 1 lorsqu'on active le click. Ainsi on ne peut ramasser la crème sans les pommes, les pommes
-sans la clé, la clé sans les oeufs et les oeufs sans la farine. 
-
-POUR CLARA ET LES POP UP :
-Dans les fonctions de ramassage, ce serait bien de mettre un pop up qui apparait lorsqu'on clic sur l'objet à ramasser pour
-nous guider vers le ssuivant. Malheureusement à cause de l'évènement de click, les bindpop dans les var ne fonctionnent plus.
-Si tu y arrives dans ce cas on pourra modifier l'accueil pour que l'identification soit un pop up.
-Sachant que les pop up de ramassage devront pouvoir être fermés par l'utilisateur et que j'ai mis des exemples de phrases
-mais modifiez les (ils ne sont pas foufous)
-
-TO DO LIST :   A COMPLETER
+TO DO LIST :  A compléter selon ce que j'ai oublié
 - css du jeu
-- création du tableau des scores (il faudra s'embêter avec le css...)
-- finir le chrono
-- pop up du code pour ramasser la crème (on devra pouvoir l'ouvrir et le fermer pour permettre de revoir les oeufs)
-- css de la page d'accueil
-- Il nous manque des fonctions de ramassage et de déplacement des objets dans l'inventaire
+- création du tableau des scores et de la base de données associée
+- préparer le fichier README
 
 */
 
@@ -454,12 +429,6 @@ marker_oeufs.on('click', function() {
 	OpenPopupOeufs();
     ramassage_oeufs=true;
 }});
-
-// Clara, le 13/12/26 : Le popup des oeufs ne marche pas mais parce que je pense que le mécanisme de blocage d'un objet ne fonctionne pas
-// Genre même quand j'ai la farine, je ne peux pas récupérer les oeufs donc je pense que c'est ça qui bloque 
-// En plus, le premier ingrédient à récupérer était censé être les oeufs, il me semble. 
-// Après vérification, c'est ce que j'ai mis entre parenthèsesqui bloquait. 
-
 
 marker_cle.on('click',function(){
 	if (ramassage_oeufs===true) {
