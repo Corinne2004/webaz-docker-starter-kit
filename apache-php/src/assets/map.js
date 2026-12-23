@@ -3,6 +3,7 @@
 TO DO LIST :  A compléter selon ce que j'ai oublié
 - css du jeu
 - création du tableau des scores et de la base de données associée
+- tester la heatmap pour Clara
 - préparer le fichier README
 
 */
