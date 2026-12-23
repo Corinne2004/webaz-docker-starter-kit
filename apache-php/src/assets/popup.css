@@ -1,0 +1,33 @@
+body {
+    background: #00ae31;
+    color: #4c2102;
+    text-align: left;
+}
+
+h1 {
+    color: #4c2102;
+}
+
+button {
+    background: #b5651d;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;       
+    font-weight: bold;     
+    margin-top: 10px;
+    display: block;
+    margin: 15px auto 0;
+}
+
+button:hover {
+    background: #8e4e15; 
+}
+
+input {
+    padding: 6px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}

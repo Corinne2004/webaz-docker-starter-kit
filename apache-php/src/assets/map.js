@@ -209,19 +209,30 @@ const invt = app.mount('#inv'); // mount renvoie l'objet qui contient les donné
 
 marker_farine.addEventListener('click', demarrerChronometre);
 
+// FONCTION QUI APPLIQUE LE STYLE POPUP.CSS 
+
+function appliquerStylePopup(popup) {
+	console.log("style appliqué", popup);
+    var lien = popup.document.createElement('link');
+    lien.rel = 'stylesheet';
+    lien.href = new URL('assets/popup.css', window.location.href).href;  
+    popup.document.head.appendChild(lien);
+}
+
 //POP-UPS POUR LES OBJETS
 
 var PopupFarine = null;
 
 function OpenPopupFarine() {
     if (PopupFarine == null || PopupFarine.closed) {
-        PopupFarine = window.open("", "Farine", "width=400,height=400");
+        PopupFarine = window.open("", "Farine", "width=400,height=400,left=500,top=100");
 
         if (!PopupFarine) {
             alert("La popup a été bloquée. Autorise les popups pour ce site.");
             return;
         }
-
+		
+		appliquerStylePopup(PopupFarine);
         PopupFarine.document.body.innerHTML =
             '<h1>Bravo !</h1>' +
             '<p>Tu as trouvé ton premier ingrédient : la farine !</p>' +
@@ -247,13 +258,14 @@ var PopupOeufs = null;
 
 function OpenPopupOeufs() {
     if (PopupOeufs == null || PopupOeufs.closed) {
-        PopupOeufs = window.open("", "Oeufs", "width=400,height=400");
+        PopupOeufs = window.open("", "Oeufs", "width=400,height=400,left=500,top=100");
 
         if (!PopupOeufs) {
             alert("La popup a été bloquée. Autorise les popups pour ce site.");
             return;
         }
 
+		appliquerStylePopup(PopupOeufs);
         PopupOeufs.document.body.innerHTML =
             '<h1>Bravo !</h1>' +
             '<p>Tu as trouvé ton deuxième ingrédient : les oeufs !</p>' +
@@ -281,13 +293,14 @@ var PopupCle = null;
 
 function OpenPopupCle() {
     if (PopupCle == null || PopupCle.closed) {
-        PopupCle = window.open("", "Clé", "width=400,height=400");
+        PopupCle = window.open("", "Clé", "width=400,height=400,left=500,top=100");
 
         if (!PopupCle) {
             alert("La popup a été bloquée. Autorise les popups pour ce site.");
             return;
         }
 
+		appliquerStylePopup(PopupCle);
         PopupCle.document.body.innerHTML =
             '<h1>Bravo !</h1>' +
             '<p>Tu as trouvé un élément décisif : la clé !</p>' +
@@ -314,13 +327,14 @@ var PopupPommes = null;
 
 function OpenPopupPommes() {
     if (PopupPommes== null || PopupPommes.closed) {
-        PopupPommes = window.open("", "Pommes", "width=400,height=400");
+        PopupPommes = window.open("", "Pommes", "width=400,height=400,left=500,top=100");
 
         if (!PopupPommes) {
             alert("La popup a été bloquée. Autorise les popups pour ce site.");
             return;
         }
 
+		appliquerStylePopup(PopupPommes);
         PopupPommes.document.body.innerHTML =
             '<h1>Bravo !</h1>' +
             '<p>Tu as réussi à entrer dans le bureau des Ensgagé.e.s et à récupérer les pommes !</p>' +
@@ -347,13 +361,14 @@ var CodeCreme = "1926";
 
 function OpenPopupCreme() {
     if (PopupCreme == null || PopupCreme.closed) {
-        PopupCreme = window.open("", "CremeAnglaise", "width=400,height=400");
+        PopupCreme = window.open("", "CremeAnglaise", "width=400,height=400,left=500,top=100");
 
         if (!PopupCreme) {
             alert("La popup a été bloquée. Autorise les popups pour ce site.");
             return;
         }
 
+		appliquerStylePopup(PopupCreme);
         PopupCreme.document.body.innerHTML =
             '<h1>Bravo !</h1>' +
             '<p>Tu as réussi à mettre la main sur la célèbre crème anglaise !</p>' +
@@ -400,7 +415,7 @@ var PopupScore = null;
 
 function OpenPopupScore() {
     if (PopupScore == null || PopupScore.closed) {
-        PopupScore = window.open("", "Score", "width=400,height=300");
+        PopupScore = window.open("", "Score", "width=400,height=300,left=500,top=100");
 
         if (!PopupScore) {
             alert("La popup a été bloquée. Autorise les popups pour ce site.");
@@ -408,6 +423,7 @@ function OpenPopupScore() {
         }
     }
 
+	appliquerStylePopup(PopupScore);
     PopupScore.document.body.innerHTML =
         '<h1>Ton score</h1>' +
         '<p>Temps : ' + document.getElementById('temps').textContent + '</p>' +
