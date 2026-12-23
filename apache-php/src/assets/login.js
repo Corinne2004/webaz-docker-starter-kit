@@ -33,6 +33,19 @@
 //         }
 //     }).mount(#Identif);
 
+
+// FONCTION QUI APPLIQUE LE STYLE POPUP.CSS 
+
+function appliquerStylePopup(popup) {
+	console.log("style appliqué", popup);
+    var lien = popup.document.createElement('link');
+    lien.rel = 'stylesheet';
+    lien.href = new URL('assets/popup.css', window.location.href).href;  
+    popup.document.head.appendChild(lien);
+}
+
+// POPUP D'AUTHENTIFICATION
+
 var PopupAuthentif = null;
 
 function OpenPopupAuth(onSuccess) {
@@ -44,6 +57,7 @@ function OpenPopupAuth(onSuccess) {
             return;
         }
 
+        appliquerStylePopup(PopupAuthentif);
         PopupAuthentif.document.body.innerHTML =
             '<form id="formAuth">' +
                 '<h1>Authentification</h1>' +
