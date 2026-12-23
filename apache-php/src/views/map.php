@@ -16,10 +16,13 @@
     <!-- </div> -->
 </head>
 <body>
+    <h5>Pomme de reinette et pomme d'happy</h5>
     <div id="corps">
         <div id="tete">
-            <div><h4>Bienvenue, <?= htmlspecialchars($user) ?></h4></div>
-            <div><h4>Que la chasse au trésor débute !</h4></div>
+            <h4>Bienvenue, <?= htmlspecialchars($user) ?></h4>
+            <h4>Que la chasse au trésor débute !</h4>
+        </div>
+        <div id="triche">
             <label>
                 <input type="checkbox" id="triche"> Je triche !
             </label>
@@ -27,12 +30,13 @@
                 <button id="btnScore" style="display: none;" onclick="OpenPopupScore()">Voir mon score</button>
                 </div> 
         </div>
+    </div>
     <!--<div id="cadre_carte">
         <div id="map"></div>
     </div>
     map.rectangle	Cadre géographique dessiné sur la carte (délimitation de zone)
     -->
-        <div id="map"></div>
+    <div id="map"></div>
     
         <div id="inv">
             <p><strong>Inventaire</strong></p>

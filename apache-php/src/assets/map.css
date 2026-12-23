@@ -1,30 +1,68 @@
-    #corps {
+    body {
     /*min-height: 100vh;
     min-width:100vw;
     display: grid;
     grid-template-rows: 10% 60% auto; */
-    background-color: rgba(102, 17, 172, 0.56); 
+    background-image : url("https://img.freepik.com/vecteurs-premium/motif-pommes-vertes-dessin-anime_581871-832.jpg?semt=ais_hybrid&w=740");
+    /*background-size : cover;*/
+     
 }
     #tete {
     grid-row: 1;
     min-height:5vh;
-    background-color: rgba(102, 17, 172, 0.56);
+    
+}
 
+#corps{
+     display: flex;   
+    justify-content: flex-start; 
+    gap : 30px;
+    margin: 1fr;
+}
+#tete{
+    padding : 1em;
+    font-size : 1em;
+    background :rgba(179,255,201,0.9);
+    border-radius: 30px;
+}
+
+#triche{
+    padding : 1em;
+    font-size : 1em;
+    background :rgba(179,255,201,0.9);
+    border-radius: 30px;
+}
+
+h5{
+    font-size : 3em;   
+    margin : 0;
+    display: flex;       
+    justify-content: center;
+    text-shadow:
+        -1px -1px 0 rgba(179,255,201,0.2),
+        1px -1px 0 rgba(179,255,201,0.2),
+        -1px  1px 0 rgba(179,255,201,0.2),
+        1px  1px 0 rgba(179,255,201,0.2);
 }
     #map {
     min-height:60vh;
     /*height: 600px;*/
     grid-row: 2;
     margin: 0 ;
-    border: 5px solid #333; /* bordure cadre */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Optionnel : ombre */
+    border: 5px solid #333; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); 
 }
 
     #inv {
     min-height:15vh;
     grid-row: 3;
-    background-color: rgba(102, 17, 172, 0.56); 
+    background-image: url("https://wallpapercave.com/wp/wp3099322.jpg"); 
+    background-size : cover;
     padding: 2px;
+}
+
+#inv, p{
+    margin : 0.5em;
 }
     #cases {
     display: grid;
@@ -33,22 +71,22 @@
     #un {
     grid-column: 1;
     border: solid 2px black;
-    height: 100px;
+    height: 1fr;
 }
     #deux {
     grid-column: 2;
     border: solid 2px black;
-    height: 100px;
+    height: 1fr;
 }
     #trois {
     grid-column: 3;
     border: solid 2px black;
-    height: 100px;
+    height: 1fr;
 }
     #quatre {
     grid-column: 4;
     border: solid 2px black;
-    height: 100px;
+    height: 1fr;
 }
 
     h4{
