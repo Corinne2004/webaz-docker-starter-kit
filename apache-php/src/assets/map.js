@@ -472,7 +472,7 @@ marker_cle.on('click',function(){
 
 marker_pommes.on('click', function() {
   if (!ramassage_pommes) {
-	alert("Il te faut d'abord la clé !");
+	alert("Il te faut la clé pour accéder au bureau des Ensgagé.e.s ! Va voir le garde des sceaux, il te la donnera !");
 	return;
   }
   map.removeLayer(marker_pommes);
