@@ -16,17 +16,19 @@
     <!-- </div> -->
 </head>
 <body>
-    <h5>Pomme de reinette et pomme d'happy</h5>
+    <p id="titre">Pomme de reinette et pomme d'API</p>
     <div id="corps">
         <div id="tete">
             <h4>Bienvenue, <?= htmlspecialchars($user) ?></h4>
             <h4>Que la chasse au trésor débute !</h4>
         </div>
-        <div id="triche">
-            <label>
+        <div id="droite">
+            <div id="triche">
                 <input type="checkbox" id="triche"> Je triche !
-            </label>
-                <div><span id="temps">00:00:00</span>
+            </div>
+            <div id ="sablier">
+                <img id="img" src="https://png.pngtree.com/png-clipart/20241026/original/pngtree-hourglass-timers-history-design-and-modern-uses-png-image_16510447.png" alt="sablier">
+                <span id="temps">00:00:00</span>
                 <button id="btnScore" style="display: none;" onclick="OpenPopupScore()">Voir mon score</button>
                 </div> 
         </div>
@@ -43,19 +45,19 @@
             <div id="cases">
                 <div id="un" >
                     <p>Farine :</p>
-                    <img v-if="inventaire[0]" v-bind:src="inventaire[0]" style="height: 60px;">
+                    <img v-if="inventaire[0]" v-bind:src="inventaire[0]" style="height: 50px;">
                 </div>
                 <div id="deux">
                     <p>Oeufs :</p>
-                    <img v-if="inventaire[1]" v-bind:src="inventaire[1]" style="height: 60px;">
+                    <img v-if="inventaire[1]" v-bind:src="inventaire[1]" style="height: 50px;">
                 </div>
                 <div id="trois">
                     <p>Pommes :</p>
-                    <img v-if="inventaire[2]" v-bind:src="inventaire[2]" style="height: 60px;">
+                    <img v-if="inventaire[2]" v-bind:src="inventaire[2]" style="height: 50px;">
                 </div>
                 <div id="quatre">
                     <p>Le secret de la reine :</p>
-                    <img v-if="inventaire[3]" v-bind:src="inventaire[3]" style="height: 60px;">
+                    <img v-if="inventaire[3]" v-bind:src="inventaire[3]" style="height: 50px;">
                 </div>
             </div>
         </div>

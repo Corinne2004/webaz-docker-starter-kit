@@ -1,41 +1,47 @@
-    body {
-    /*min-height: 100vh;
-    min-width:100vw;
-    display: grid;
-    grid-template-rows: 10% 60% auto; */
+body {
     background-image : url("https://img.freepik.com/vecteurs-premium/motif-pommes-vertes-dessin-anime_581871-832.jpg?semt=ais_hybrid&w=740");
-    /*background-size : cover;*/
-     
-}
-    #tete {
-    grid-row: 1;
-    min-height:5vh;
-    
 }
 
 #corps{
-     display: flex;   
-    justify-content: flex-start; 
-    gap : 30px;
-    margin: 1fr;
-}
-#tete{
-    padding : 1em;
+    display: flex;   
+    justify-content: space-between; 
+    margin: 0.4em;
     font-size : 1em;
     background :rgba(179,255,201,0.9);
     border-radius: 30px;
 }
 
 #triche{
-    padding : 1em;
-    font-size : 1em;
-    background :rgba(179,255,201,0.9);
-    border-radius: 30px;
+    padding-top: 8px;
 }
 
-h5{
-    font-size : 3em;   
-    margin : 0;
+#tete{
+    white-space: nowrap;
+}
+
+#droite{
+    display: flex;   
+    justify-content: flex-end; 
+    gap : 30px;
+}
+
+#img {
+  width: 40px;
+  height: 40px;
+}
+
+#sablier{
+    display: flex;   
+    justify-content: center;
+}
+
+#temps{
+    padding-top: 8px;
+}
+
+#titre{
+    font-size : 2.8em;
+    font-weight:bold;
     display: flex;       
     justify-content: center;
     text-shadow:
@@ -44,25 +50,23 @@ h5{
         -1px  1px 0 rgba(179,255,201,0.2),
         1px  1px 0 rgba(179,255,201,0.2);
 }
-    #map {
+
+#map {
     min-height:60vh;
-    /*height: 600px;*/
     grid-row: 2;
-    margin: 0 ;
     border: 5px solid #333; 
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); 
 }
 
-    #inv {
+#inv {
     min-height:15vh;
     grid-row: 3;
     background-image: url("https://wallpapercave.com/wp/wp3099322.jpg"); 
     background-size : cover;
-    padding: 2px;
 }
 
 #inv, p{
-    margin : 0.5em;
+    margin : 0.4em;
 }
     #cases {
     display: grid;

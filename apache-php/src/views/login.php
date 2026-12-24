@@ -10,12 +10,12 @@
     <div id="corps">
 
     <div id="explications">
-        <h1>Pomme de reinette et pomme d'happy</h1>
+        <h1>Pomme de reinette et pomme d'API</h1>
         <div id="regles">
             <h2>Règles du jeu </h2>
             <p>Bienvenue dans notre charmant jeu où votre mission, si vous l'acceptez, sera de réunir les ingrédients pour une merveilleuse recette de gâteau aux pommes. Vous aurez quatre précieux ingrédients à réunir mais attention : certains sont bloqués et nécessitent un code ou un autre objet pour être débloqués.</p>
             <p>Vous serez chronométrés pendant toute la durée de cette mission. <br>Réunissez les ingrédients le plus vite possible pour faire le meilleur score !</p>
-            <p>Pour votre premier ingrédient, rendez-vous dans la charmante ville d'Eu !</p>
+            <p>Pour votre premier ingrédient, <b>rendez-vous au grenier de l'Europe !</b></p>
             <h3>Bonne chance !</h3>
         </div>
     </div>

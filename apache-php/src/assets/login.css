@@ -6,7 +6,9 @@ body{
     overflow: hidden;  
 }
 
-
+droite{
+    max-height:100px;
+}
 
 h1{
     font-size : 4em;   
@@ -25,6 +27,7 @@ h1{
     background :rgba(179,255,201,0.7);
     border-radius: 30px;
 }
+
 
 
 h2{
