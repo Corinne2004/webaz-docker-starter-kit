@@ -130,6 +130,30 @@ Flight::route('GET /map', function () {
 });
 
 
+/*Flight::route('POST /scores', function () {
+    $data   = Flight::request()->data;
+    $nom = trim($data->nom ?? '');
+    $temps  = filter_var($data->temps, FILTER_VALIDATE_INT);
+
+    if ($nom === '' || mb_strlen($nom) > 30 || $temps === false || $temps < 0) {
+        Flight::json(['erreur' => 'Données invalides'], 400);
+        return;
+    }
+
+    $score = max(0, 600 - $temps);
+    if (!empty($data->triche)) {
+        $score = intdiv($score, 2);
+    }
+
+    $req = Flight::db()->prepare(
+        'INSERT INTO scores (nom, score) VALUES (:nom, :score)'
+    );
+    $req->execute(['nom' => $nom, 'score' => $score]);
+
+    Flight::json(['score' => $score], 201);
+});*/
+
+
 
 Flight::start();
 
