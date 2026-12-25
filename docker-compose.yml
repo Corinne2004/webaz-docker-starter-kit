@@ -36,6 +36,7 @@ services:
     environment:
       GEOSERVER_ADMIN_USER: admin
       GEOSERVER_ADMIN_PASSWORD: geoserver
+      STABLE_EXTENSIONS: wps-plugin
     ports:
       - "8080:8080"
     volumes:
