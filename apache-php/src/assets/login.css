@@ -64,3 +64,9 @@ button {
 button:hover {
     filter: brightness(90%) grayscale(20%); 
 }
+
+#pommes{
+    display: flex;       
+    justify-content: space-around;
+    height: 9em;
+}

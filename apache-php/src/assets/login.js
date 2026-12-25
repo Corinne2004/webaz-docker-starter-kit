@@ -53,7 +53,7 @@ function OpenPopupAuth(onSuccess) {
         PopupAuthentif = window.open("", "Authentification", "width=400,height=400");
 
         if (!PopupAuthentif) {
-            alert("La popup a été bloquée. Autorise les popups pour ce site.");
+            alert("Le popup a été bloqué. Autorise les popups pour ce site.");
             return;
         }
 

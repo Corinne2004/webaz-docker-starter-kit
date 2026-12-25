@@ -29,7 +29,11 @@
     </template>
 </div>
 
-
+<div id="pommes">
+            <img src = "https://www.gifsgratuits.fr/pomme/p1-(1).gif">
+            <img src = "https://www.gifsgratuits.fr/pomme/p1-(1).gif">
+            <img src = "https://www.gifsgratuits.fr/pomme/p1-(1).gif">
+        </div>    
 </div>
 
 

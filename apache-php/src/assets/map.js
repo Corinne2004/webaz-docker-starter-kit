@@ -9,7 +9,7 @@ TO DO LIST :  A compléter selon ce que j'ai oublié
 */
 
 
-var map = L.map('map').setView([48.86, 2.35], 13);
+var map = L.map('map').setView([48.86, 2.35], 7);
 
 fetch('/api/objets')
     .then(reponse => {
