@@ -104,6 +104,30 @@ function ClosePopupAuth() {
     }
 }
 
+
+async function chargerHallOfFame() {
+    const liste = document.getElementById('hallOfFame');
+    if (!liste) return;
+
+    const reponse = await fetch('scores');
+    if (!reponse.ok) return;
+
+    liste.innerHTML = '';
+    for (const joueur of await reponse.json()) {
+        const li = document.createElement('li');
+        li.textContent = joueur.nom + ' : ' + joueur.score + ' points';
+        liste.appendChild(li);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const bouton = document.getElementById('btnScore');
+    if (bouton) bouton.addEventListener('click', OpenPopupScore);
+    chargerHallOfFame();
+});
+
+
+
 Vue.createApp({
     data() {
         return {

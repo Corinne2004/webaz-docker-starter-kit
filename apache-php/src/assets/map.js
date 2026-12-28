@@ -2,7 +2,7 @@
 
 TO DO LIST :  A compléter selon ce que j'ai oublié
 - css du jeu -> GLOBALEMENT FAIT
-- création du tableau des scores et de la base de données associée
+- création du tableau des scores et de la base de données associée (base de données créée par coco)
 - tester la heatmap pour Clara -> FAIT
 - préparer le fichier README
 
@@ -386,32 +386,6 @@ function ClosePopupCreme() {
 
 
 
-// POPUP POUR LE SCORE
-var PopupScore = null;
-
-function OpenPopupScore() {
-    if (PopupScore == null || PopupScore.closed) {
-        PopupScore = window.open("", "Score", "width=400,height=300,left=500,top=100");
-
-        if (!PopupScore) {
-            alert("La popup a été bloquée. Autorise les popups pour ce site.");
-            return;
-        }
-    }
-
-	appliquerStylePopup(PopupScore);
-    PopupScore.document.body.innerHTML =
-        '<h1>Ton score</h1>' +
-        '<p>Temps : ' + document.getElementById('temps').textContent + '</p>' +
-        '<p><strong>' + score + ' points</strong></p>';
-
-    PopupScore.focus();
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('btnScore').addEventListener('click', OpenPopupScore);
-});
-
 
 //FONCTIONS DE RAMASSAGE
 
@@ -453,6 +427,57 @@ marker_pommes.on('click', function() {
 
 marker_creme_anglaise.on('click', function() {
 	OpenPopupCreme();
+});
+
+
+var PopupScore = null;
+var scoreEnregistre = false;   // à remettre à false si tu relances une partie
+
+async function OpenPopupScore() {
+    if (PopupScore == null || PopupScore.closed) {
+        PopupScore = window.open("", "Score", "width=400,height=300,left=500,top=100");
+        if (!PopupScore) {
+            alert("La popup a été bloquée. Autorise les popups pour ce site.");
+            return;
+        }
+    }
+
+    appliquerStylePopup(PopupScore);
+    const doc = PopupScore.document;
+    doc.body.innerHTML =
+        '<h1>Ton score</h1>' +
+        '<p>Temps : ' + document.getElementById('temps').textContent + '</p>' +
+        '<p><strong>' + score + ' points</strong></p>' +
+        '<p id="message"></p>';
+    PopupScore.focus();
+
+    const message = doc.getElementById('message');
+    if (scoreEnregistre) {
+        message.textContent = 'Score déjà enregistré.';
+        return;
+    }
+
+    scoreEnregistre = true;   // évite le double envoi
+    try {
+        const reponse = await fetch('scores', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ score: score })
+        });
+        if (!reponse.ok) throw new Error();
+        const resultat = await reponse.json();
+        message.textContent = 'Score enregistré pour ' + resultat.nom + ' !';
+    } catch (err) {
+        scoreEnregistre = false;
+        message.textContent = "Erreur d'enregistrement.";
+    }
+}
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const bouton = document.getElementById('btnScore');
+    if (bouton) bouton.addEventListener('click', OpenPopupScore);
 });
 
 /*

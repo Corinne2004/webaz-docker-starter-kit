@@ -6,8 +6,11 @@ body{
     overflow: hidden;  
 }
 
-droite{
-    max-height:100px;
+
+#explications{
+    display: flex;       
+    justify-content: center;
+    gap : 30px;
 }
 
 h1{

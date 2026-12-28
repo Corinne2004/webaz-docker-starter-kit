@@ -54,26 +54,7 @@ Flight::route('GET /api/objets/@id', function ($id) {
     envoyerObjet($id);
 });
 
-Flight::route('/', function() {
-    Flight::render('login');
-});
 
-
-Flight::route('/test-db', function () {
-    $host = 'db';
-    $port = 5432;
-    $dbname = 'mydb';
-    $user = 'postgres';
-    $pass = 'postgres';
-
-    // Connexion BDD
-    $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
-
-    $sql = "SELECT * FROM points";
-    $query = pg_query($link, $sql);
-    $results = pg_fetch_all($query);
-    Flight::json($results);
-});
 
 
 // Flight::route('GET /login', function () {
@@ -130,29 +111,25 @@ Flight::route('GET /map', function () {
 });
 
 
-/*Flight::route('POST /scores', function () {
-    $data   = Flight::request()->data;
-    $nom = trim($data->nom ?? '');
-    $temps  = filter_var($data->temps, FILTER_VALIDATE_INT);
 
-    if ($nom === '' || mb_strlen($nom) > 30 || $temps === false || $temps < 0) {
+Flight::route('POST /scores', function () {
+    $nom   = $_SESSION['user'] ?? '';
+    $score = filter_var(Flight::request()->data['score'] ?? null, FILTER_VALIDATE_INT);
+
+    if ($nom === '' || $score === false) {
         Flight::json(['erreur' => 'Données invalides'], 400);
         return;
     }
 
-    $score = max(0, 600 - $temps);
-    if (!empty($data->triche)) {
-        $score = intdiv($score, 2);
-    }
+    $req = Flight::db()->prepare('INSERT INTO scores (nom, score) VALUES (?, ?)');
+    $req->execute([$nom, $score]);
+    Flight::json(['nom' => $nom], 201);
+});
 
-    $req = Flight::db()->prepare(
-        'INSERT INTO scores (nom, score) VALUES (:nom, :score)'
-    );
-    $req->execute(['nom' => $nom, 'score' => $score]);
-
-    Flight::json(['score' => $score], 201);
-});*/
-
+Flight::route('GET /scores', function () {
+    $req = Flight::db()->query('SELECT nom, score FROM scores ORDER BY score DESC, id ASC LIMIT 10');
+    Flight::json($req->fetchAll(PDO::FETCH_ASSOC));
+});
 
 
 Flight::start();
