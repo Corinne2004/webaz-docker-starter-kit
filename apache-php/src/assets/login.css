@@ -77,13 +77,25 @@ button:hover {
 }
 
 #bestscores{
+    display : flex;
+    flex-direction: column;
     background :rgba(179,255,201,0.7);
+    background-image : url("https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaTF6Y3VzcmtwNDB0MGg0YTN0dWExZGcxdzlreDdmNTFnZXR5N2pzOSZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/LotWrbwc16DVTXSPmw/giphy.gif");
     border-radius: 10px;
-    padding : 1em;
-    list-style:none;
+}
+
+#titretable{
+    display : flex;
+    justify-content : center;
+    font-size : 2em;
+    margin : 15px 0;
+    text-decoration: underline;
 }
 
 #bestscores li{
-    background : white;
+    flex : 1;
+    align-items: center; 
+    justify-content: space-between;
+    background : #edfff0;
     margin:20px
 }

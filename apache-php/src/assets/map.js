@@ -1,10 +1,11 @@
 /*
 
 TO DO LIST :  A compléter selon ce que j'ai oublié
-- css du jeu -> GLOBALEMENT FAIT
-- création du tableau des scores et de la base de données associée (base de données créée par coco)
-- tester la heatmap pour Clara -> FAIT
 - préparer le fichier README
+- gérer les pommes avant d'avoir récupéré les oeufs (on a pas encore débloqué la clé donc il faudrait pas que ça indique d'aller la chercher maybe)
+- changer le moment d'enregistrement du score (là ça s'enregistre que quand on clique sur le bouton "afficher score" et pas dès qu'on récupère la crème anglaise)
+- affiner le css (améliorer le tableau des scores notamment)
+- maybe faire commencer le timer au moment où on arrive sur la map ?
 
 */
 
@@ -103,7 +104,6 @@ var farine = new L.Icon({
   popupAnchor: [50.45,30.52] 
 })
 var marker_farine = L.marker([50.45,30.52], {icon: farine})
-  //.bindPopup("Tiens, tiens, mais que voilà ? C'est la farine !") les popup n'apparaissent pas quand on les récupère
 let ramassage_farine=false 
 
 //OEUFS
@@ -114,7 +114,6 @@ var oeufs = new L.Icon({
   popupAnchor: [50.05,1.42]
 })
 var marker_oeufs = L.marker([50.05,1.42], {icon: oeufs})
-  //.bindPopup("Tiens, tiens, mais que voilà ? Ce sont les oeufs !")
 let ramassage_oeufs=false
 
 //CLE
@@ -125,7 +124,6 @@ var cle = new L.Icon({
 	popupAnchor: [48.86, 2.32]
 })
 var marker_cle = L.marker([48.86, 2.32], {icon: cle})
-//.bindPopup("Voilà la clé ! Bien joué ! Elle va te permettre d'accéder au bureau des Ensgagé.e.s pour récupérer tes pommes !")
 
 
 //POMMES
@@ -136,7 +134,6 @@ var pommes = new L.Icon({
   popupAnchor: [48.85,2.6]
 })
 var marker_pommes = L.marker([48.85,2.6], {icon: pommes})
-//bindPopup("Tiens, tiens, mais que voilà ? Ce sont les pommes !")
 let ramassage_pommes=false
 
 //CREME ANGLAISE
@@ -147,7 +144,6 @@ var creme_anglaise = new L.Icon({
   popupAnchor: [51.51,-0.09]
 })
 var marker_creme_anglaise = L.marker([51.51,-0.09], {icon: creme_anglaise})
-//.bindPopup("Tiens, tiens, mais que voilà ? C'est la crème anglaise' !")
 
 function GererZoom() {
   const zoom = map.getZoom();
@@ -179,7 +175,7 @@ const app = Vue.createApp({
   }
 });
 
-const invt = app.mount('#inv'); // mount renvoie l'objet qui contient les données
+const invt = app.mount('#inv');
 
 // LANCEMENT DU CHRONO
 
@@ -212,7 +208,7 @@ function OpenPopupFarine() {
         PopupFarine.document.body.innerHTML =
             '<h1>Bravo !</h1>' +
             '<p>Tu as trouvé ton premier ingrédient : la farine !</p>' +
-            "<p>Maintenant, va chercher des oeufs à Eu !</p>" +
+            "<p>Maintenant, va chercher des oeufs à Eu (c'est à proximité de Dieppe)!</p>" +
             '<button id="suite">Suivant</button>';
 
         PopupFarine.document.getElementById('suite')
@@ -348,7 +344,7 @@ function OpenPopupCreme() {
         PopupCreme.document.body.innerHTML =
             '<h1>Bravo !</h1>' +
             '<p>Tu as réussi à mettre la main sur la célèbre crème anglaise !</p>' +
-            '<p>Mais, il te faut donner le code pour la récupérer :</p>' +
+            '<p>Mais, il te faut donner le code pour la récupérer ! Indique la date de naissance de la protectrice de cette recette : la reine Elisabeth ! (indice, tu as déjà vu ce nombre quelque part ...)</p>' +
             '<label>Code : <input type="text" id="code" required></label>' +
             '<button id="suite">Suivant</button>' +
             '<p id="erreur" style="color: red;"></p>';
