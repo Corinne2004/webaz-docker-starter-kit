@@ -4,7 +4,6 @@ TO DO LIST :  A compléter selon ce que j'ai oublié
 - préparer le fichier README
 - gérer les pommes avant d'avoir récupéré les oeufs (on a pas encore débloqué la clé donc il faudrait pas que ça indique d'aller la chercher maybe)
 - changer le moment d'enregistrement du score (là ça s'enregistre que quand on clique sur le bouton "afficher score" et pas dès qu'on récupère la crème anglaise)
-- affiner le css (améliorer le tableau des scores notamment)
 - maybe faire commencer le timer au moment où on arrive sur la map ?
 
 */
