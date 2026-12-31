@@ -19,7 +19,7 @@
             <p>Pour votre premier ingrédient, <b>rendez-vous au grenier de l'Europe !</b></p>
             <h3>Bonne chance !</h3>
         </div>
-        <ol id="hallOfFame"></ol>
+        <div id="bestscores"><li id="hallOfFame"></li></div>
     </div>
 
 
@@ -32,9 +32,9 @@
 </div>
 
 <div id="pommes">
-            <img src = "https://www.gifsgratuits.fr/pomme/p1-(1).gif">
-            <img src = "https://www.gifsgratuits.fr/pomme/p1-(1).gif">
-            <img src = "https://www.gifsgratuits.fr/pomme/p1-(1).gif">
+            <img src = "https://www.gifsgratuits.fr/pomme/p1-(1).gif" alt="pomme qui tourne 1">
+            <img src = "https://www.gifsgratuits.fr/pomme/p1-(1).gif" alt="pomme qui tourne 2">
+            <img src = "https://www.gifsgratuits.fr/pomme/p1-(1).gif" alt="pomme qui tourne 3">
         </div>    
 </div>
 

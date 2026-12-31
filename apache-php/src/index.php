@@ -127,7 +127,7 @@ Flight::route('POST /scores', function () {
 });
 
 Flight::route('GET /scores', function () {
-    $req = Flight::db()->query('SELECT nom, score FROM scores ORDER BY score DESC, id ASC LIMIT 10');
+    $req = Flight::db()->query('SELECT nom, score FROM scores ORDER BY score DESC LIMIT 5');
     Flight::json($req->fetchAll(PDO::FETCH_ASSOC));
 });
 

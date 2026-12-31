@@ -90,7 +90,7 @@ function calculerScore() {
     const totalSecondes = heures * 3600 + minutes * 60 + secondes;
     const SCORE_MAX = 1000;
     const PENALITE_PAR_SECONDE = 100/60;
-    return Math.max(0, SCORE_MAX - totalSecondes * PENALITE_PAR_SECONDE);
+    return Math.round(Math.max(0, SCORE_MAX - totalSecondes * PENALITE_PAR_SECONDE));
 }
 
 
@@ -473,12 +473,6 @@ async function OpenPopupScore() {
     }
 }
 
-
-
-document.addEventListener('DOMContentLoaded', () => {
-    const bouton = document.getElementById('btnScore');
-    if (bouton) bouton.addEventListener('click', OpenPopupScore);
-});
 
 /*
 IDEES :

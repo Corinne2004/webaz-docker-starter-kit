@@ -3,13 +3,12 @@ body{
     background-size : cover;
     font-family: Georgia, serif;
     padding : 1em; 
-    overflow: hidden;  
 }
 
 
 #explications{
     display: flex;       
-    justify-content: center;
+    justify-content: space-between;
     gap : 30px;
 }
 
@@ -24,7 +23,10 @@ h1{
         1px  1px 0 rgba(179,255,201,0.2);
 }
 
+[v-cloak] { display: none; }
+
 #regles{
+    flex : 1;
     padding : 1em;
     font-size : 1.2em;
     background :rgba(179,255,201,0.7);
@@ -72,4 +74,16 @@ button:hover {
     display: flex;       
     justify-content: space-around;
     height: 9em;
+}
+
+#bestscores{
+    background :rgba(179,255,201,0.7);
+    border-radius: 10px;
+    padding : 1em;
+    list-style:none;
+}
+
+#bestscores li{
+    background : white;
+    margin:20px
 }

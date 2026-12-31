@@ -121,8 +121,6 @@ async function chargerHallOfFame() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    const bouton = document.getElementById('btnScore');
-    if (bouton) bouton.addEventListener('click', OpenPopupScore);
     chargerHallOfFame();
 });
 
