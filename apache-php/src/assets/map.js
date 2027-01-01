@@ -1,10 +1,9 @@
 /*
 TO DO LIST :
 - finaliser le css si vous pensez qu'il y a des choses à modifier (notamment on voit pas trop les mots de l'inventaire, maybe les grossir ou rendre plus clair le fond)
-- commenter le code et le nettoyer 
+- commenter le code et le nettoyer ->il manque les fichiers js et css à faire
 - faire le readme (dans lequel il faut notamment préciser l'implémentation de la base de données, de l'api, justifier le choix de la librairie carto, expliquer le calcul des scores ...)
 - maybe changer le moment d'enregistrement du score (pour que ça s'enregistre dans la db dès qu'on récupère la crème anglaise et pas juste quand on appuie sur le bouton pour voir le score)
-- maybe faire commencer le timer au moment où on arrive sur la map ?
 - aussi on a indiqué dans la database que la clé était pas accessible dès le début je crois mais on peut y accéder dès le début sur la map donc il faut changer ça soit dans la db soit dans le jeu 
 - comprendre comment on met le dossier workspace de geoserver et l'export de sql sur le repo git
 - ajouter un boutonpour revenir à l'accueil une fois la partie terminée
