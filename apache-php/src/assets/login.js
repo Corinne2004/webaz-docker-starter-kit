@@ -45,15 +45,14 @@ function appliquerStylePopup(popup) {
 }
 
 // POPUP D'AUTHENTIFICATION
-
-var PopupAuthentif = null;
+var PopupAuthentif = null; //on vient initialiser que l'authentification n'a pas eu lieu
 
 function OpenPopupAuth(onSuccess) {
     if (PopupAuthentif == null || PopupAuthentif.closed) {
-        PopupAuthentif = window.open("", "Authentification", "width=400,height=400");
+        PopupAuthentif = window.open("", "Authentification", "width=400,height=400"); //on ouvre le popup d'authentification pour le joueur s'il ne l'a pas encore fait
 
         if (!PopupAuthentif) {
-            alert("Le popup a été bloqué. Autorise les popups pour ce site.");
+            alert("Le popup a été bloqué. Autorise les popups pour ce site."); //on vient gérer le problème de blocage des popup
             return;
         }
 
@@ -62,17 +61,18 @@ function OpenPopupAuth(onSuccess) {
             '<form id="formAuth">' +
                 '<h1>Authentification</h1>' +
                 '<label>Username: <input type="text" name="user" required></label>' +
-                '<button type="submit">Se connecter</button>' +
+                '<button id="debutJeu" type="submit">Se connecter</button>' +
                 '<p id="erreurAuth" style="color:red"></p>' +
             '</form>';
 
         const form = PopupAuthentif.document.getElementById('formAuth');
         form.addEventListener('submit', (event) => envoyerAuth(event, onSuccess));
+        //var debutJeu = true
     }
     PopupAuthentif.focus();
 }
 
-async function envoyerAuth(event, onSuccess) {
+async function envoyerAuth(event, onSuccess) { //ici
     event.preventDefault();
 
     const form = event.target;

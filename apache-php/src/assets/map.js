@@ -1,14 +1,17 @@
 /*
-
-TO DO LIST :  A compléter selon ce que j'ai oublié
-- préparer le fichier README
-- gérer les pommes avant d'avoir récupéré les oeufs (on a pas encore débloqué la clé donc il faudrait pas que ça indique d'aller la chercher maybe)
-- changer le moment d'enregistrement du score (là ça s'enregistre que quand on clique sur le bouton "afficher score" et pas dès qu'on récupère la crème anglaise)
+TO DO LIST :
+- finaliser le css si vous pensez qu'il y a des choses à modifier (notamment on voit pas trop les mots de l'inventaire, maybe les grossir ou rendre plus clair le fond)
+- commenter le code et le nettoyer 
+- faire le readme (dans lequel il faut notamment préciser l'implémentation de la base de données, de l'api, justifier le choix de la librairie carto, expliquer le calcul des scores ...)
+- maybe changer le moment d'enregistrement du score (pour que ça s'enregistre dans la db dès qu'on récupère la crème anglaise et pas juste quand on appuie sur le bouton pour voir le score)
 - maybe faire commencer le timer au moment où on arrive sur la map ?
-
+- aussi on a indiqué dans la database que la clé était pas accessible dès le début je crois mais on peut y accéder dès le début sur la map donc il faut changer ça soit dans la db soit dans le jeu 
+- comprendre comment on met le dossier workspace de geoserver et l'export de sql sur le repo git
+- ajouter un boutonpour revenir à l'accueil une fois la partie terminée
+- gestion du score nul pour recommencer 
 */
 
-
+//GESTION DE LA MAP
 var map = L.map('map').setView([48.86, 2.35], 7);
 
 fetch('/api/objets')
@@ -20,23 +23,21 @@ fetch('/api/objets')
     })
     .then(objets => {
         console.log(objets);
-
         objets.forEach(objet => {
             if (!objet.geometry) return;
-
             const [lon, lat] = objet.geometry.coordinates;
             const icone = L.icon({ iconUrl: objet.image, iconSize: [40, 40] });
-
             L.marker([lat, lon], { icon: icone }).addTo(map);
         });
     })
     .catch(erreur => console.error('Chargement impossible :', erreur));
 
+//On vient chercher le flux openstreetmap pour avoir le fond de carte avec la possibilité de zoomer
 var OpenStreetMap_France = L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
 	maxZoom: 20,
 	attribution: '&copy; OpenStreetMap France | &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 });
-
+//Ici on a la carte de chaleur pour permettre au joueur de tricher si besoin, le chargement reste un peu long
 const chaleur = L.tileLayer.wms('http://localhost:8080/geoserver/objets/wms', {
     layers: 'objets:points',
     styles: 'heatmap',
@@ -44,7 +45,7 @@ const chaleur = L.tileLayer.wms('http://localhost:8080/geoserver/objets/wms', {
     transparent: true,
     opacity: 0.8
 });
-
+//On gère l'évènement de click pour activer la triche et la lier à la carte de chaleur
 document.getElementById('triche').addEventListener('change', (e) => {
     if (e.target.checked) {
         chaleur.addTo(map);
@@ -54,18 +55,14 @@ document.getElementById('triche').addEventListener('change', (e) => {
 });
 
 
-// CHRONO
-
+//GESTION DU CHRONO (lancé en bas de page)
+// On vient initialiser le chrono
 let secondes = 0;
 let minutes = 0;
 let heures = 0;
 let interval;
 
-const tempsAffiche = document.getElementById('temps');
-const demarrerBtn = document.getElementById('Jouer');
-const terminerBtn = document.getElementById('terminer')
-//const resetBtn = document.getElementById('reset');   à voir si on veut pouvoir recommencer
-
+//Cette fonction permet de gérer le passage des secondes aux minutes et des minutes aux heures avec l'affichage
 function demarrerChronometre() {
     interval = setInterval(() => {
         secondes++;
@@ -77,15 +74,14 @@ function demarrerChronometre() {
             minutes = 0;
             heures++;
         }
-        tempsAffiche.textContent = `${String(heures).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secondes).padStart(2, '0')}`;
-    }, 1000);
+        document.getElementById('temps').textContent = `${String(heures).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secondes).padStart(2, '0')}`;    }, 1000);
 }
 
 
-// CALCUL DU SCORE
-
+// CALCUL DU SCORE (en fonction du temps)
 let score = null;
-
+//On part avec un score initial de 1000 qui est déduit avec le  temps qui passe. On ne peut pas descendre en-dessous de 0
+//Si on atteint le cas limite de 0, le cas est géré par les popup ci-dessous
 function calculerScore() {
     const totalSecondes = heures * 3600 + minutes * 60 + secondes;
     const SCORE_MAX = 1000;
@@ -93,9 +89,8 @@ function calculerScore() {
     return Math.round(Math.max(0, SCORE_MAX - totalSecondes * PENALITE_PAR_SECONDE));
 }
 
-
-
-//FARINE
+// CREATION DES OBJETS, MARKERS ET VARIABLES
+//FARINE 
 var farine = new L.Icon({
   iconUrl: 'https://www.francine.com/wp-content/uploads/2022/04/2024_03_07-3D_Francine_Farine-Engagee_LabelRouge_1kg-1-e1724941755796.png',
   iconSize: [70, 95], 
@@ -103,17 +98,18 @@ var farine = new L.Icon({
   popupAnchor: [50.45,30.52] 
 })
 var marker_farine = L.marker([50.45,30.52], {icon: farine})
-let ramassage_farine=false 
+let ramassage_farine=false //elle est initialement bloquée pour le ramassage
 
 //OEUFS
 var oeufs = new L.Icon({
   iconUrl: 'https://goutetqualite.fr/5096-home_default/gros-oeufs-frais-bio-calibre-xl-x6.jpg',
-  iconSize: [95, 95], 
+  iconSize: [95, 95], //choix d'un petit zoom pour ajouter de la difficulté sur le repérage de la ville d'Eu (indices déjà explicites)
   iconAnchor: [50.05,1.42],
   popupAnchor: [50.05,1.42]
 })
 var marker_oeufs = L.marker([50.05,1.42], {icon: oeufs})
-let ramassage_oeufs=false
+let ramassage_oeufs=false //ils sont initialement bloqués pour le ramassage
+
 
 //CLE
 var cle = new L.Icon({
@@ -123,6 +119,7 @@ var cle = new L.Icon({
 	popupAnchor: [48.86, 2.32]
 })
 var marker_cle = L.marker([48.86, 2.32], {icon: cle})
+let ramassage_cle=false
 
 
 //POMMES
@@ -143,28 +140,25 @@ var creme_anglaise = new L.Icon({
   popupAnchor: [51.51,-0.09]
 })
 var marker_creme_anglaise = L.marker([51.51,-0.09], {icon: creme_anglaise})
+let ramassage_creme_anglaise=false
 
+//On vient gérer les différents zooms des objets pour la visibilité des obkets
 function GererZoom() {
   const zoom = map.getZoom();
-  
   if (zoom > 8 && !invt.inventaire[0]) map.addLayer(marker_farine);
   else map.removeLayer(marker_farine);
-  
   if (zoom > 12 && !invt.inventaire[1]) map.addLayer(marker_oeufs);
   else map.removeLayer(marker_oeufs);
-  
   if (zoom > 8) map.addLayer(marker_creme_anglaise);
   else map.removeLayer(marker_creme_anglaise);
-  
   if (zoom > 8) map.addLayer(marker_pommes);
   else map.removeLayer(marker_pommes);
-  
   if (zoom > 15) map.addLayer(marker_cle);
   else map.removeLayer(marker_cle);
 }
 
-OpenStreetMap_France.addTo(map);
-map.on('zoomend', GererZoom);
+OpenStreetMap_France.addTo(map);//on lie le fond de carte open street map
+map.on('zoomend', GererZoom); //on lie la gestion du zoom à la map
 
 const app = Vue.createApp({
   data() {
@@ -176,12 +170,9 @@ const app = Vue.createApp({
 
 const invt = app.mount('#inv');
 
-// LANCEMENT DU CHRONO
 
-marker_farine.addEventListener('click', demarrerChronometre);
 
 // FONCTION QUI APPLIQUE LE STYLE POPUP.CSS 
-
 function appliquerStylePopup(popup) {
 	console.log("style appliqué", popup);
     var lien = popup.document.createElement('link');
@@ -382,9 +373,7 @@ function ClosePopupCreme() {
 
 
 
-//FONCTIONS DE RAMASSAGE
-
-
+//CONDITIONS DE RAMASSAGE
 marker_farine.on('click', function() {
   map.removeLayer(marker_farine);
   invt.inventaire.splice(0, 1, 'https://www.francine.com/wp-content/uploads/2022/04/2024_03_07-3D_Francine_Farine-Engagee_LabelRouge_1kg-1-e1724941755796.png');
@@ -421,7 +410,9 @@ marker_pommes.on('click', function() {
 });
 
 marker_creme_anglaise.on('click', function() {
+    if (ramassage_pommes===true){
 	OpenPopupCreme();
+    }
 });
 
 
@@ -469,7 +460,7 @@ async function OpenPopupScore() {
 }
 
 
-/*
-IDEES :
-- éviter les clics multiples : pointerEvents: 'none' ou removeEventListener après le premier clic
-*/
+
+// LANCEMENT DU CHRONO
+demarrerChronometre(); // le chrono démarre dès l'arrivée sur /map
+// console.log("map.js chargé, élément temps :", document.getElementById('temps'));

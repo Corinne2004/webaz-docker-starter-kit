@@ -22,6 +22,7 @@
             <h4>Bienvenue, <?= htmlspecialchars($user) ?></h4>
             <h4>Que la chasse au trésor débute !</h4>
         </div>
+<!-- cette div créée une partie pour permettre au joueur de tricher en cochant une case et d'afficher le temps (cf map.js) -->
         <div id="droite">
             <div id="triche">
                 <input type="checkbox" id="triche"> Je triche !
@@ -33,13 +34,8 @@
                 </div> 
         </div>
     </div>
-    <!--<div id="cadre_carte">
-        <div id="map"></div>
-    </div>
-    map.rectangle	Cadre géographique dessiné sur la carte (délimitation de zone)
-    -->
+<!-- cette div permet de gérer l'affichage de la map et de l'inventaire où on mettra les objets (cf map.js) -->
     <div id="map"></div>
-    
         <div id="inv">
             <p><strong>Inventaire</strong></p>
             <div id="cases">
@@ -63,7 +59,12 @@
         </div>
 
         <script src="https://cdn.jsdelivr.net/npm/vue"></script>
-    <script src="assets/map.js?v=2"></script>
+    <script src="assets/map.js?v=<?php echo time(); ?>"></script>  
+    <!--nous avions initialement mis <script src="assets/map.js?v=></script> mais 
+    nous avions un problème de lancement du chrono au chargement de /map, on a donc regardé sur php.tutorial qui explique
+    que time() permet de forcer le chargement du chrono dont le lancement est à la fin du map.js-->
     </div>
 </body>
 </html>
+
+

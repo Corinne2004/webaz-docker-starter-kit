@@ -32,7 +32,6 @@ function envoyerObjet($id) {
     $req = Flight::db()->prepare(SELECT_OBJET . " WHERE p.id = :id");
     $req->execute(['id' => $id]);
     $json = $req->fetchColumn();
-
     if ($json === false) {
         Flight::json(['erreur' => 'Objet introuvable'], 404);
         return;
@@ -55,53 +54,23 @@ Flight::route('GET /api/objets/@id', function ($id) {
 });
 
 
-
-
-// Flight::route('GET /login', function () {
-//     if(isset($_GET['log'])){
-//         $_SESSION = [];
-//         Flight::render('login');
-//     }
-//     elseif(isset($_SESSION['user'])){
-//         $u = $_SESSION['user'];
-//         //$p = $_SESSION['pass'];
-//         //Flight::render('login', ['user' => $u, 'mdp' => $p]);
-//         Flight::render('login', ['user' => $u]);
-//     }else{
-//         Flight::render('login');
-//     }
-// });
-
-// Flight::route('POST /login', function () {
-//     $_SESSION = $_POST;
-//     $u = $_SESSION['user'];
-//     //$p = $_SESSION['pass'];
-//     Flight::render('login', ['user' => $u]);
-//     //Flight::render('login', ['user' => $u, 'mdp' => $p]);
-// });
-
-// Flight::route('/logout', function() {
-//     $_SESSION = [];
-//     Flight::render('login');
-// });
-
+//ROUTE ACCES AU LOGIN POUR S'AUTHENTIFIER
 Flight::route('GET /', function () {
     Flight::render('login'); 
 });
 
-
 Flight::route('POST /login', function () {
     $user = trim(Flight::request()->data->user ?? '');
-
     if ($user === '') {
         Flight::halt(400, 'Nom d\'utilisateur manquant');
     }
-
     $_SESSION['user'] = $user;
-
     Flight::json(['user' => $user]);
 });
 
+
+
+//ROUTE ACCES AU JEU EN METHODE GET (accessible via le login en méthode POST)
 Flight::route('GET /map', function () {
     if (!isset($_SESSION['user'])) {
         Flight::redirect('/'); // pas connecté : retour à l'accueil
@@ -111,7 +80,7 @@ Flight::route('GET /map', function () {
 });
 
 
-
+//ROUTE ACCES AU TABLEAU DES SCORES EN METHODE POST
 Flight::route('POST /scores', function () {
     $nom   = $_SESSION['user'] ?? '';
     $score = filter_var(Flight::request()->data['score'] ?? null, FILTER_VALIDATE_INT);
