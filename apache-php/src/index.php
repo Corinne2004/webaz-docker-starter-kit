@@ -6,6 +6,11 @@ session_start();
 
 require_once 'flight/Flight.php';
 
+
+
+//Database des objets
+
+    //Enregistre la connexion PostgreSQL sous le nom "db" 
 Flight::register('db', PDO::class, [
     'pgsql:host=db;port=5432;dbname=mydb',
     'postgres',
@@ -13,6 +18,8 @@ Flight::register('db', PDO::class, [
     [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
 ]);
 
+
+    //Début de requête commun aux routes /api/objets : chaque ligne de la table "points" est renvoyée sous forme d'un objet JSON (la géométrie est reprojetée en WGS84 puis convertie en GeoJSON pour Leaflet)
 const SELECT_OBJET = "
     SELECT json_build_object(
         'id', p.id,
@@ -24,6 +31,8 @@ const SELECT_OBJET = "
     FROM points p
 ";
 
+
+    //Envoie l'objet qui correspond à un identifiant demandé + gestion des erreurs si l'id n'est pas un entier ou que l'objet n'existe pas
 function envoyerObjet($id) {
     if (filter_var($id, FILTER_VALIDATE_INT) === false) {
         Flight::json(['erreur' => 'Identifiant invalide'], 400);
@@ -39,6 +48,11 @@ function envoyerObjet($id) {
     Flight::json(json_decode($json));
 }
 
+
+
+// Configuration de l'API des objets
+
+    // renvoie les objets pour laquelle la colonne départ est True
 Flight::route('GET /api/objets', function () {
     $id = Flight::request()->query['id'];
     if ($id !== null) {
@@ -49,16 +63,21 @@ Flight::route('GET /api/objets', function () {
     Flight::json(array_map('json_decode', $req->fetchAll(PDO::FETCH_COLUMN)));
 });
 
+    //renvoie un objet spécifique selon son id
 Flight::route('GET /api/objets/@id', function ($id) {
     envoyerObjet($id);
 });
 
 
-//ROUTE ACCES AU LOGIN POUR S'AUTHENTIFIER
+
+//Login
+    
+    //Route d'accès au login pour s'authentifier
 Flight::route('GET /', function () {
     Flight::render('login'); 
 });
 
+    //Enregistre le pseudo du joueur dans la session
 Flight::route('POST /login', function () {
     $user = trim(Flight::request()->data->user ?? '');
     if ($user === '') {
@@ -95,6 +114,8 @@ Flight::route('POST /scores', function () {
     Flight::json(['nom' => $nom], 201);
 });
 
+
+// Renvoie les 5 meilleurs scores dans l'ordre décroissant
 Flight::route('GET /scores', function () {
     $req = Flight::db()->query('SELECT nom, score FROM scores ORDER BY score DESC LIMIT 5');
     Flight::json($req->fetchAll(PDO::FETCH_ASSOC));

@@ -37,7 +37,7 @@
 <!-- cette div permet de gérer l'affichage de la map et de l'inventaire où on mettra les objets (cf map.js) -->
     <div id="map"></div>
         <div id="inv">
-            <p><strong>Inventaire</strong></p>
+            <p>Inventaire</p>
             <div id="cases">
                 <div id="un" >
                     <p>Farine :</p>
