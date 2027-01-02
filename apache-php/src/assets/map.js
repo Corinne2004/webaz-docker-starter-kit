@@ -420,7 +420,7 @@ marker_creme_anglaise.on('click', function() {
 
 // POPUP POUR VISUALISER LE SCORE
 var PopupScore = null;
-var scoreEnregistre = false;   // à remettre à false si tu relances une partie
+var scoreEnregistre = false;   
 
 async function OpenPopupScore() {
     if (PopupScore == null || PopupScore.closed) {
