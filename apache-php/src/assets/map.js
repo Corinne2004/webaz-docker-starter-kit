@@ -83,8 +83,11 @@ function demarrerChronometre() {
 
 // CALCUL DU SCORE (en fonction du temps)
 let score = null;
-//On part avec un score initial de 1000 qui est déduit avec le  temps qui passe. On ne peut pas descendre en-dessous de 0
-//Si on atteint le cas limite de 0, le cas est géré par les popup ci-dessous
+//On part avec un score initial de 1000 qui est déduit avec le  temps qui passe. On ne peut pas descendre en-dessous de 0.
+//Si le score arrive à 0 parce que le joueur a pris trop de temps ou as trop utilisé la triche, le jeu s'arrête et un popup
+//de défaite s'arrête (le code associé à ce cas est tout en bas de cette page).
+//Egalement, le joueur perd 100 points de score à chaque fois qu'il utilise la triche. 
+//Donc, s'il utilise, il aura non seulement un moins bon score mais aussi moins de temps pour compléter le jeu.
 function calculerScore() {
     const totalSecondes = heures * 3600 + minutes * 60 + secondes;
     const SCORE_MAX = Math.max(0, 1000 - nbTriches * 100);
