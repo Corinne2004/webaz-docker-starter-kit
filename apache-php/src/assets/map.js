@@ -424,7 +424,7 @@ var scoreEnregistre = false;   // à remettre à false si tu relances une partie
 
 async function OpenPopupScore() {
     if (PopupScore == null || PopupScore.closed) {
-        PopupScore = window.open("", "Score", "width=400,height=300,left=500,top=100");
+        PopupScore = window.open("", "Score", "width=400,height=400,left=500,top=100");
 
         if (!PopupScore) {
             alert("La popup a été bloquée. Autorise les popups pour ce site.");
@@ -437,6 +437,8 @@ async function OpenPopupScore() {
             '<p>Temps : ' + document.getElementById('temps').textContent + '</p>' +
             '<p><strong>' + score + ' points</strong></p>' +
             '<p id="message"></p>' +
+            '<h1>Ton gateau</h1>'+
+            '<img src="https://www.mesrecettes.info/wp-content/uploads/2020/10/tarte-aux-pommes-a-la-creme-anglaise.jpg" width="100" height="75">' +
             '<button id="btnRetour">Retour vers la page d\'accueil</button>';
 
         PopupScore.document.getElementById('btnRetour')
