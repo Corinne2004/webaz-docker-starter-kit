@@ -45,8 +45,10 @@ const chaleur = L.tileLayer.wms('http://localhost:8080/geoserver/objets/wms', {
     opacity: 0.8
 });
 //On gère l'évènement de click pour activer la triche et la lier à la carte de chaleur
+let nbTriches = 0;
 document.getElementById('triche').addEventListener('change', (e) => {
     if (e.target.checked) {
+        nbTriches++; 
         chaleur.addTo(map);
     } else {
         map.removeLayer(chaleur);
@@ -73,7 +75,9 @@ function demarrerChronometre() {
             minutes = 0;
             heures++;
         }
-        document.getElementById('temps').textContent = `${String(heures).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secondes).padStart(2, '0')}`;    }, 1000);
+        document.getElementById('temps').textContent = `${String(heures).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secondes).padStart(2, '0')}`; 
+        verifierDefaite();
+    }, 1000);
 }
 
 
@@ -83,7 +87,7 @@ let score = null;
 //Si on atteint le cas limite de 0, le cas est géré par les popup ci-dessous
 function calculerScore() {
     const totalSecondes = heures * 3600 + minutes * 60 + secondes;
-    const SCORE_MAX = 1000;
+    const SCORE_MAX = Math.max(0, 1000 - nbTriches * 100);
     const PENALITE_PAR_SECONDE = 100/60;
     return Math.round(Math.max(0, SCORE_MAX - totalSecondes * PENALITE_PAR_SECONDE));
 }
@@ -414,7 +418,7 @@ marker_creme_anglaise.on('click', function() {
     }
 });
 
-
+// POPUP POUR VISUALISER LE SCORE
 var PopupScore = null;
 var scoreEnregistre = false;   // à remettre à false si tu relances une partie
 
@@ -472,7 +476,49 @@ function ClosePopupScore() {
     PopupScore = null;
 }
 
+// POPUP DE DEFAITE
+var PopupDefaite = null;
 
+function OpenPopupDefaite() {
+    if (PopupDefaite == null || PopupDefaite.closed) {
+        PopupDefaite = window.open("", "PopupDefaite", "width=400,height=400,left=500,top=100");
+
+        if (!PopupDefaite) {
+            alert("La popup a été bloquée. Autorise les popups pour ce site.");
+            return;
+        }
+
+		appliquerStylePopup(PopupDefaite);
+        PopupDefaite.document.body.innerHTML =
+            '<h1>Oh non !</h1>' +
+            '<p>Tu as pris trop de temps à réunir les ingrédients.</p>' +
+            '<p>Tu as perdu pour cette fois. Mais tu peux rééssayer !</p>'+
+            "<button id='btnRetour'>Retour vers la page d'accueil</button>";;
+
+            PopupDefaite.document.getElementById('btnRetour')
+            .addEventListener('click', ClosePopupDefaite);
+    }
+    PopupDefaite.focus();
+}
+
+function ClosePopupDefaite() {
+    if (PopupDefaite && !PopupDefaite.closed) {
+        PopupDefaite.close();
+        window.location.href = '/';
+    }
+    PopupDefaite = null;
+}
+
+// GESTION DE LA DEFAITE
+let partiePerdue = false;
+
+function verifierDefaite() {
+    if (!partiePerdue && calculerScore() === 0) {
+        partiePerdue = true;
+        clearInterval(interval);
+        OpenPopupDefaite();
+    }
+}
 
 // LANCEMENT DU CHRONO
 demarrerChronometre(); // le chrono démarre dès l'arrivée sur /map
