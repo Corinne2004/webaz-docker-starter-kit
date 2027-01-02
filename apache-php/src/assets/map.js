@@ -421,20 +421,26 @@ var scoreEnregistre = false;   // à remettre à false si tu relances une partie
 async function OpenPopupScore() {
     if (PopupScore == null || PopupScore.closed) {
         PopupScore = window.open("", "Score", "width=400,height=300,left=500,top=100");
+
         if (!PopupScore) {
             alert("La popup a été bloquée. Autorise les popups pour ce site.");
             return;
         }
-    }
 
-    appliquerStylePopup(PopupScore);
-    const doc = PopupScore.document;
-    doc.body.innerHTML =
-        '<h1>Ton score</h1>' +
-        '<p>Temps : ' + document.getElementById('temps').textContent + '</p>' +
-        '<p><strong>' + score + ' points</strong></p>' +
-        '<p id="message"></p>';
+        appliquerStylePopup(PopupScore);
+        PopupScore.document.body.innerHTML =
+            '<h1>Ton score</h1>' +
+            '<p>Temps : ' + document.getElementById('temps').textContent + '</p>' +
+            '<p><strong>' + score + ' points</strong></p>' +
+            '<p id="message"></p>' +
+            '<button id="btnRetour">Retour vers la page d\'accueil</button>';
+
+        PopupScore.document.getElementById('btnRetour')
+            .addEventListener('click', ClosePopupScore);
+    }
     PopupScore.focus();
+
+    const doc = PopupScore.document;
 
     const message = doc.getElementById('message');
     if (scoreEnregistre) {
@@ -456,6 +462,14 @@ async function OpenPopupScore() {
         scoreEnregistre = false;
         message.textContent = "Erreur d'enregistrement.";
     }
+}
+
+function ClosePopupScore() {
+    if (PopupScore && !PopupScore.closed) {
+        PopupScore.close();
+        window.location.href = '/';
+    }
+    PopupScore = null;
 }
 
 

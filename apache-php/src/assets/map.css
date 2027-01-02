@@ -39,6 +39,25 @@ body {
     padding-top: 8px;
 }
 
+#retour{
+    display: flex;
+    justify-content: center;
+}
+
+#retour a {
+    display: inline-block;
+    padding: 10px 5px;
+    border: 1px solid #000;
+    border-radius: 5px;
+    background-color: #41fa8e;
+    color: #000;
+    text-decoration: none;
+}
+
+#retour a:hover{
+    background-color: #3ede81;
+}
+
 #titre{
     font-size : 2.8em;
     background-color: rgba(179,255,201,0.9);

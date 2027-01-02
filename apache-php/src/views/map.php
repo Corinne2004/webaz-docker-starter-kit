@@ -32,6 +32,9 @@
                 <span id="temps">00:00:00</span>
                 <button id="btnScore" style="display: none;" onclick="OpenPopupScore()">Voir mon score</button>
                 </div> 
+            <div id="retour">
+                <a id="btnRetour" href="/">Retour vers la page d'accueil</a>
+            </div>
         </div>
     </div>
 <!-- cette div permet de gérer l'affichage de la map et de l'inventaire où on mettra les objets (cf map.js) -->
